@@ -554,7 +554,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Lista de IDs de classe.",
               "type": "text",
               "default": ""
             },
@@ -563,7 +563,7 @@
               "label": "Numero do recurso",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número do processo/recurso.",
               "type": "text",
               "default": ""
             },
@@ -572,7 +572,7 @@
               "label": "Ordenado por",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"dataPublicacao\" (default) ou \"relevancia\".",
               "type": "select",
               "options": [
                 "dataPublicacao",
@@ -585,7 +585,7 @@
               "label": "Orgaos",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Lista de IDs de órgão julgador.",
               "type": "text",
               "default": ""
             },
@@ -594,7 +594,7 @@
               "label": "Relatores",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Lista de IDs de relator.",
               "type": "text",
               "default": ""
             },
@@ -612,7 +612,7 @@
               "label": "Segundo grau",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Inclui resultados do segundo grau (default True).",
               "type": "checkbox",
               "default": true
             },
@@ -621,7 +621,7 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Resultados por página (default 10).",
               "type": "text",
               "default": 10
             },
@@ -630,7 +630,7 @@
               "label": "Tipo acordaos",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Inclui acórdãos (default True).",
               "type": "checkbox",
               "default": true
             },
@@ -639,7 +639,7 @@
               "label": "Tipo decisoes monocraticas",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Inclui decisões monocráticas (default True).",
               "type": "checkbox",
               "default": true
             },
@@ -648,7 +648,7 @@
               "label": "Turmas recursais",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Inclui resultados das turmas recursais (default True).",
               "type": "checkbox",
               "default": true
             },
@@ -657,7 +657,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Data final de publicação (mesmos formatos).",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -667,7 +667,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Data inicial de publicação: DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -677,7 +677,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": null,
+              "help": "Default True. Com paginas=None, a busca com mais de 10.000 resultados é dividida em janelas de data de publicação que cabem no teto do portal, da mais recente para a mais antiga, e todas são baixadas; a soma pode diferir do total inicial, porque o portal segue indexando. A primeira divisão emite UserWarning com o total e o número aproximado de requisições (~1 s cada). O dia que sozinho passa do teto vem até o teto, com UserWarning. Se uma requisição falha depois de outra página baixada, levanta ColetaParcialError, com a busca dividida ou não: .resultado traz o DataFrame do que foi baixado (também em cjsg_download), e a mensagem diz o intervalo de datas ou as páginas que faltam. Com False, None baixa as páginas até o teto e emite UserWarning. Sem efeito com paginas explícito.",
               "type": "checkbox",
               "default": true
             }
@@ -997,7 +997,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Assunto.",
               "type": "text",
               "default": ""
             },
@@ -1006,7 +1006,7 @@
               "label": "Busca exata",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Se True, faz busca exata.",
               "type": "checkbox",
               "default": false
             },
@@ -1015,7 +1015,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Classe judicial.",
               "type": "text",
               "default": ""
             },
@@ -1024,7 +1024,7 @@
               "label": "Core",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Core do Solr a consultar: pje2g (default), pje2g_mono, legado, turma_recursal_legado. Para o primeiro grau (pje1g), usar cjpg.",
               "type": "select",
               "options": [
                 "pje2g",
@@ -1039,7 +1039,7 @@
               "label": "Jurisdicao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Jurisdição.",
               "type": "text",
               "default": ""
             },
@@ -1048,7 +1048,7 @@
               "label": "Ordenacao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Ordem dos resultados; None (default) ordena por relevância. As opções dependem do core: \"dt_juntada desc\", \"dt_juntada asc\", \"nr_processo asc\", \"nr_processo desc\" para pje2g, pje2g_mono e cjpg (pje1g); \"data_julgamento desc|asc\", \"data_publicacao desc|asc\", \"numero_processo_legado asc|desc\" para legado; \"data_julgamento desc|asc\", \"num_processo asc|desc\" para turma_recursal_legado.",
               "type": "select",
               "options": [
                 "dt_juntada desc",
@@ -1071,7 +1071,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Órgão julgador.",
               "type": "text",
               "default": ""
             },
@@ -1080,7 +1080,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Nome do magistrado (exato, em maiúsculas).",
               "type": "text",
               "default": ""
             },
@@ -1098,7 +1098,7 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Resultados por página (default 20 - particularidade do backend Elasticsearch do TJES; demais tribunais usam 10).",
               "type": "text",
               "default": 20
             },
@@ -1107,7 +1107,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Fim do intervalo de datas (mesmos formatos e mesmo campo do backend).",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1117,7 +1117,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Início do intervalo de datas: DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime, enviado ao backend como AAAA-MM-DD. O TJES usa dataIni/dataFim, que filtram por dt_juntada. O backend não expõe um filtro separado de data de publicação; passar data_publicacao_* levanta TypeError.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1270,7 +1270,7 @@
               "label": "Order by",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Ordenação: 2 data julgamento, 1 data publicação, 0 precisão. Default 2.",
               "type": "select",
               "options": [
                 0,
@@ -1287,7 +1287,7 @@
               "label": "Pesquisar por",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Campo onde buscar. \"acordao\" busca no inteiro teor. Default \"ementa\".",
               "type": "select",
               "options": [
                 "ementa",
@@ -1309,7 +1309,7 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Resultados por página (10, 20 ou 50).",
               "type": "select",
               "options": [
                 10,
@@ -1363,7 +1363,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": null,
+              "help": "Default True. Com paginas=None, a busca que o portal recusa (\"muitos resultados\") é dividida em janelas de data de julgamento que cabem nos 5.000 resultados, da mais recente para a mais antiga, e todas são baixadas: a ordem de order_by vale dentro de cada janela, e a janela com acórdãos de repetitivos segue a busca categorizada. A primeira divisão emite UserWarning com o total e o número aproximado de requisições (cada uma leva de alguns segundos a mais de um minuto). A busca sem data é dividida de 01/01/1990 até hoje. O dia que sozinho passa de 5.000 resultados não é baixado, com UserWarning. Com False, a busca recusada levanta ValueError. Sem efeito com paginas explícito ou na busca que o portal lista.",
               "type": "checkbox",
               "default": true
             }
@@ -1571,7 +1571,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome da classe processual, como aparece na coluna classe (ex.: \"Apelação Cível\"), com a mesma normalização de relator. A API casa só o nome exato: \"Apelação\" e \"Apelação Cível\" são classes distintas, e nome que não existe devolve busca vazia. Uma lista soma as classes ([\"Apelação Cível\", \"Agravo de Instrumento\"]); nela, o nome que não existe é ignorado, sem aviso. Texto com vírgula levanta ValidationError: a classe com vírgula no nome vai dentro de uma lista ([\"Exceção de Incompetência, Suspeição e Impedimento\"]), e chega à API com a vírgula trocada por U+FF0C, a forma que filtrou essas classes em 16/11/2026. Lista sem nomes levanta ValidationError. None não filtra.",
               "type": "list",
               "default": []
             },
@@ -1580,7 +1580,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome do órgão julgador, como aparece na coluna orgao_julgador (ex.: \"PRIMEIRA CÂMARA DE DIREITO PRIVADO\"), com a mesma normalização de relator e a mesma recusa de vírgula. None não filtra.",
               "type": "text",
               "default": ""
             },
@@ -1589,7 +1589,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Nome do relator. A API casa só o nome exato; acentos, espaços repetidos e caixa são normalizados (\"João da Silva\" vai como \"JOAO DA SILVA\"). A API atual não aceita mais o identificador numérico, que é rejeitado antes da rede. Nome com vírgula levanta ValidationError, porque a API a lê como separador e somaria os resultados de cada parte. None não filtra.",
               "type": "text",
               "default": ""
             },
@@ -1607,7 +1607,7 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Documentos por página, de 1 a 10.000. Default 10.",
               "type": "text",
               "default": 10
             },
@@ -1616,7 +1616,7 @@
               "label": "Thesaurus",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Se True, a API amplia a busca com sinônimos. Default False.",
               "type": "checkbox",
               "default": false
             },
@@ -1625,7 +1625,7 @@
               "label": "Tipo consulta",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"Acordao\" (default) ou \"DecisaoMonocratica\".",
               "type": "select",
               "options": [
                 "Acordao",
@@ -1638,7 +1638,7 @@
               "label": "Tipo processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"Civel\", \"Cível\" ou \"Criminal\"; outro valor levanta ValidationError. None não filtra.",
               "type": "select",
               "options": [
                 "Criminal",
@@ -1652,7 +1652,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Fim do intervalo de publicação, nos mesmos formatos, inclusivo: o dia informado entra inteiro. Com só data_publicacao_inicio, assume a data de hoje e emite UserWarning.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1662,7 +1662,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Início do intervalo de publicação: DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime. Com só data_publicacao_fim, assume o piso OPEN_ENDED_DATE_FLOOR e emite UserWarning.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1672,7 +1672,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": null,
+              "help": "Default True. Com paginas=None, a busca com mais de 10.000 resultados é dividida em janelas de data de publicação que cabem no teto da API, da mais recente para a mais antiga, e todas são baixadas: a ordem por relevância vale dentro de cada janela, não entre elas, e a soma pode diferir do total inicial, porque o portal segue indexando. A primeira divisão emite UserWarning com o total e o número aproximado de requisições (~1 s cada, tamanho_pagina resultados por página). A busca sem data é dividida de 01/01/1990 até hoje; a decisão monocrática sem data de publicação fica de fora, e um UserWarning ao fim diz quantos resultados as janelas não alcançaram. O dia que sozinho passa do teto vem até o teto, com UserWarning. Com False, None baixa até o teto e emite UserWarning. Sem efeito com paginas explícito.",
               "type": "checkbox",
               "default": true
             }
@@ -1704,7 +1704,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Assunto.",
               "type": "text",
               "default": ""
             },
@@ -1713,7 +1713,7 @@
               "label": "Buscar em",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Onde procurar pesquisa: \"ementa\" (default; None também) ou \"inteiro_teor\" (texto integral da decisão, que inclui a ementa), as duas opções do portal. Outro valor levanta ValidationError. Em 26/11/2026, a API ignorava a escolha, também no site: as duas procuravam o termo na ementa e no inteiro teor e traziam o mesmo resultado.",
               "type": "select",
               "options": [
                 "ementa",
@@ -1726,7 +1726,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Classe processual.",
               "type": "text",
               "default": ""
             },
@@ -1735,7 +1735,7 @@
               "label": "Orgao julgador colegiado",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Órgão colegiado.",
               "type": "text",
               "default": ""
             },
@@ -1744,7 +1744,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Lista de origens (default backend: [\"tribunal de justica do estado do para\"]).",
               "type": "text",
               "default": ""
             },
@@ -1753,7 +1753,7 @@
               "label": "Query type",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"free\" (default) ou \"anywords\".",
               "type": "select",
               "options": [
                 "free",
@@ -1766,7 +1766,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Nome do relator.",
               "type": "text",
               "default": ""
             },
@@ -1784,7 +1784,7 @@
               "label": "Sort by",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"datajulgamento\" (default), \"datapublicacao\" ou \"relevancia\". O índice do portal tem decisões com data de julgamento impossível, como o ano 8201 ou 2106 (observado em 15/11/2026), e, com o default (\"datajulgamento\" em ordem \"desc\"), elas vêm primeiro. O juscraper repassa a data como a fonte a entrega; para exclui-las, filtre data_julgamento_fim. Outra ordenação só as tira do topo.",
               "type": "select",
               "options": [
                 "datajulgamento",
@@ -1798,7 +1798,7 @@
               "label": "Sort order",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"asc\" ou \"desc\". Default \"desc\".",
               "type": "select",
               "options": [
                 "asc",
@@ -1811,7 +1811,7 @@
               "label": "Tipo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Lista de tipos de decisão (default backend: [\"acordao\", \"decisao monocratica\"]).",
               "type": "text",
               "default": ""
             },
@@ -1860,7 +1860,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": null,
+              "help": "Default True. Acima de 10.000 resultados, o portal informa 10.000 (com excedeuLimiteTecnico) e não diz o total real. Com paginas=None, a busca que chega a esse número é dividida em janelas de data de julgamento que cabem no teto, da mais recente para a mais antiga, e todas são baixadas; a busca sem data começa no ano 1, porque o índice tem datas como 0015. A ordem pedida em sort_by vale dentro de cada janela, não entre elas. A primeira divisão emite UserWarning com o mínimo de requisições, e a coleta de um termo amplo pode ser muito longa. O dia que sozinho fica no teto vem até 10.000 decisões, com UserWarning: em 01/12/2026, mais de 10.000 decisões do índice tinham data de julgamento 01/01/1970. Ficam fora de toda janela a decisão sem data de julgamento e a datada depois de hoje (20 em 01/12/2026, como o ano 8201), sem aviso, porque a contagem no teto não permite conferir a soma das janelas. A decisão que reaparece em outra janela sai uma vez só. Se uma requisição falha depois de outra página baixada, levanta ColetaParcialError, com a busca dividida ou não: .resultado traz o DataFrame do que foi baixado (também em cjsg_download), e a mensagem diz o intervalo de datas ou as páginas que faltam. Com False, None baixa as 400 primeiras páginas e emite UserWarning quando a contagem chega ao teto. Sem efeito com paginas explícito.",
               "type": "checkbox",
               "default": true
             }
@@ -1892,7 +1892,7 @@
               "label": "Decisoes",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Se True, inclui decisões monocráticas.",
               "type": "checkbox",
               "default": false
             },
@@ -1901,7 +1901,7 @@
               "label": "Id classe",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID da classe judicial.",
               "type": "text",
               "default": ""
             },
@@ -1910,7 +1910,7 @@
               "label": "Id orgao julgador",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID do órgão julgador.",
               "type": "text",
               "default": ""
             },
@@ -1919,7 +1919,7 @@
               "label": "Id origem",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Filtro de origem. \"8,2\" para todos (default), \"8\" para Turmas Recursais, \"2\" para Tribunal Pleno/Câmaras.",
               "type": "select",
               "options": [
                 "8",
@@ -1933,7 +1933,7 @@
               "label": "Id relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID do relator.",
               "type": "text",
               "default": ""
             },
@@ -1942,7 +1942,7 @@
               "label": "Numero processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número CNJ do processo.",
               "type": "text",
               "default": ""
             },
@@ -1980,7 +1980,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": null,
+              "help": "Default True. Com paginas=None, a busca com mais de 10.000 resultados é dividida em janelas da data que o backend filtra em data_julgamento_* (a de disponibilização, ver abaixo), que cabem no teto do portal, da mais recente para a mais antiga, e todas são baixadas: a ordem por relevância vale dentro de cada janela, não entre elas, e a soma pode diferir do total inicial, porque o portal segue indexando. A primeira divisão emite UserWarning com o total e o número aproximado de requisições (~1 s cada, 10 resultados por página). A busca sem data é dividida de 01/01/1990 até hoje. O dia que sozinho passa do teto vem até o teto, com UserWarning. Com False, None baixa as 1000 primeiras páginas e emite UserWarning. Sem efeito com paginas explícito.",
               "type": "checkbox",
               "default": true
             }
@@ -2012,7 +2012,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Código CNJ do assunto, como no dropdown do formulário.",
               "type": "text",
               "default": ""
             },
@@ -2021,7 +2021,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Código CNJ da classe, como no dropdown do formulário.",
               "type": "text",
               "default": ""
             },
@@ -2030,7 +2030,7 @@
               "label": "Meio tramitacao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"FISICO\" ou \"ELETRONICO\", que faz uma busca só; sozinho, não basta como critério. Sem ele (ou em branco), o raspador faz duas buscas, a dos processos físicos e depois a dos eletrônicos, e junta as linhas; a coluna meio_tramitacao diz de qual veio cada uma. A opção \"Ambos\" do portal não serve: em 01/12/2026, também no navegador, \"dano moral\" e classe=\"202\" trouxeram com ela só os processos físicos (535 agravos, contra 1000 eletrônicos). Com as duas buscas, paginas vale para cada meio (paginas=1 traz a página 1 dos físicos e a dos eletrônicos, até 10 linhas), e o número de requisições dobra. Um meio sem documentos é comum (as monocráticas de \"dano moral\" vieram só nos físicos; os acórdãos de \"dano\" julgados em 15/01/2025, só nos eletrônicos) e não gera aviso.",
               "type": "text",
               "default": ""
             },
@@ -2039,7 +2039,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Nome do relator (deve bater exatamente com o valor do dropdown do formulário; fora dele, BuscaRecusadaError).",
               "type": "text",
               "default": ""
             },
@@ -2057,7 +2057,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"acordaos\" (default), \"monocraticas\" ou \"todos\". A busca marca sempre os dois tipos e passa pela página de escolha (escolhaResultado.xhtml), que traz a contagem de cada um, e o tipo pedido é escolhido nela. A busca de um tipo só perdia documentos: em janeiro de 2010, \"dano moral\" nos físicos dava 38 acórdãos, e pela escolha 39, os mesmos e mais um (01/12/2026). Com \"todos\", vêm os acórdãos e depois as monocráticas de cada busca (de cada meio e de cada janela da divisão por data), baixados na mesma sessão; paginas vale para cada tipo (paginas=1 traz até 5 acórdãos e 5 monocráticas por meio). As linhas de acórdão têm acordao, e as de monocrática, decisao.",
               "type": "select",
               "options": [
                 "acordaos",
@@ -2071,7 +2071,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Data final de julgamento (mesmos formatos de data_julgamento_inicio).",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2081,7 +2081,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Data inicial de julgamento (DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, datetime.date ou datetime.datetime).",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2091,7 +2091,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": null,
+              "help": "Default True. O portal entrega no máximo 1000 documentos por busca, somados acórdãos e monocráticas, e só depois separa os tipos: a contagem de um tipo só pode ficar bem abaixo de 1000, até em zero, numa busca cortada (em 01/12/2026, as monocráticas de \"dano moral\" em 2025 davam \"Nenhum documento encontrado\", com 107 só em janeiro). Com paginas=None, a busca cuja escolha soma 1000 é dividida em janelas de data de julgamento que caibam no teto, da mais recente para a mais antiga, e baixada inteira; a primeira divisão emite UserWarning. Sem data inicial, as janelas começam em 01/01/1979 (o acórdão mais antigo do acervo é de 22/10/1979). Cada janela abre uma busca nova, com duas requisições a mais que a paginação. O dia que sozinho chega ao teto vem até 1000 documentos, com UserWarning. Se uma requisição falha depois de outra página baixada, também no dia único, levanta ColetaParcialError: .resultado traz o que foi baixado, e a mensagem, o intervalo ou as páginas. Com False, None baixa a lista como o portal a entrega e emite UserWarning quando a busca chega ao teto. Sem efeito com paginas explícito. Sem meio_tramitacao, vale para cada meio.",
               "type": "checkbox",
               "default": true
             }
@@ -2123,7 +2123,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Classe processual (deve bater com o valor do dropdown).",
               "type": "text",
               "default": ""
             },
@@ -2132,7 +2132,7 @@
               "label": "Orgao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Órgão julgador (deve bater com o valor do dropdown).",
               "type": "text",
               "default": ""
             },
@@ -2141,7 +2141,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Nome do relator (deve bater com o valor do dropdown).",
               "type": "text",
               "default": ""
             },
@@ -2159,7 +2159,7 @@
               "label": "Tipo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Tipo de decisão. Opções: \"Acordao\", \"Decisao Terminativa\", \"Sumula\".",
               "type": "text",
               "default": ""
             },
@@ -2211,7 +2211,7 @@
               "label": "Incluir corte idh",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Mantém os precedentes da Corte IDH no resultado. Default False. Ligado, o DataFrame ganha as colunas fonte (\"TJPR\" ou \"Corte IDH\") e caso (nome do caso, só nas linhas da Corte IDH); nessas linhas processo, orgao_julgador e relator ficam vazios, porque o portal não os tem. O portal não aplica a esses casos os filtros de data: eles vêm com a própria data_julgamento, fora do intervalo pedido.",
               "type": "checkbox",
               "default": false
             },
@@ -2229,7 +2229,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Fim do intervalo de julgamento, nos mesmos formatos.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2239,7 +2239,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Início do intervalo de julgamento. Aceita DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2249,7 +2249,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Fim do intervalo de publicação, nos mesmos formatos.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2259,7 +2259,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Início do intervalo de publicação, nos mesmos formatos.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2410,7 +2410,7 @@
               "label": "Buscar em",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Onde procurar pesquisa: \"ementa\" (default) ou \"inteiro_teor\" (texto integral da decisão, campo \"Inteiro teor\" do portal). No portal só os acórdãos têm ementa; o inteiro teor existe em acórdãos, monocráticas e sentenças. Outro valor levanta ValidationError. Com \"ementa\" e termo, decisoes=\"Sentença\", grau=\"1\" e decisoes=\"Decisão\" com jurisdicoes ou sistema=\"PJE\" levantam ValidationError, porque o portal não devolve resultados. O portal ignora as preposições e as conjunções \"e\" e \"ou\" em minúsculas: termo só com elas (\"a\", \"de\") conta como busca vazia e não levanta.",
               "type": "select",
               "options": [
                 "ementa",
@@ -2423,7 +2423,7 @@
               "label": "Decisoes",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Tipo de decisão, com os valores do portal: \"Decisão\" (monocráticas), \"Acórdão\" (colegiadas), \"Sentença\" ou vazio para todas. Outro valor levanta ValidationError. \"Sentença\" só existe no 1o grau e \"Acórdão\" só no 2o; \"Decisão\" existe nos dois. Como o portal não devolve resultados para as combinações cruzadas, \"Sentença\" com grau=\"2\", \"TJ\" ou \"TR\" e \"Acórdão\" com grau=\"1\" levantam ValidationError. Por padrão, pesquisa busca na ementa, e no portal só os acórdãos têm ementa: com termo na ementa, \"Sentença\" e \"Decisão\" com jurisdicoes ou sistema=\"PJE\" levantam ValidationError. \"Decisão\" sem esses filtros segue aceita, mas só algumas monocráticas do SAJ, de 2008, têm ementa. Para buscar termo nesses tipos, ver buscar_em.",
               "type": "select",
               "options": [
                 "",
@@ -2438,7 +2438,7 @@
               "label": "Grau",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"1\" (primeiro), \"2\" (segundo) ou vazio para todos, sempre como texto. Outro valor (inclusive o inteiro 2) levanta ValidationError. grau=\"1\" com decisoes=\"Acórdão\" e grau=\"2\" com decisoes=\"Sentença\" também levantam, porque o portal não devolve resultados para elas. Decisões de 1o grau não tem ementa: grau=\"1\" com termo na ementa levanta ValidationError; buscar o termo com buscar_em=\"inteiro_teor\".",
               "type": "select",
               "options": [
                 "",
@@ -2452,7 +2452,7 @@
               "label": "Id classe",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID da classe judicial.",
               "type": "text",
               "default": ""
             },
@@ -2461,7 +2461,7 @@
               "label": "Id colegiado",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID do colegiado.",
               "type": "text",
               "default": ""
             },
@@ -2470,7 +2470,7 @@
               "label": "Id orgao julgador",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID do órgão julgador.",
               "type": "text",
               "default": ""
             },
@@ -2479,7 +2479,7 @@
               "label": "Id relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID do relator.",
               "type": "text",
               "default": ""
             },
@@ -2488,7 +2488,7 @@
               "label": "Jurisdicoes",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Jurisdição, com os valores do portal: \"TJ\" (órgãos do Tribunal de Justiça), \"TR\" (Turmas Recursais e Turma de Uniformização) ou vazio para todas. Outro valor levanta ValidationError. \"TJ\" e \"TR\" só trazem decisões de 2o grau: com grau=\"1\" ou decisoes=\"Sentença\", em que o portal não devolve resultados, levantam ValidationError.",
               "type": "select",
               "options": [
                 "",
@@ -2502,7 +2502,7 @@
               "label": "Numero processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número CNJ do processo.",
               "type": "text",
               "default": ""
             },
@@ -2520,7 +2520,7 @@
               "label": "Sistema",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Sistema processual, com os valores do portal: \"PJE\", \"SAJ\" ou vazio para todos. Outro valor (inclusive \"pje\") levanta ValidationError.",
               "type": "select",
               "options": [
                 "",
@@ -2577,7 +2577,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome da classe judicial.",
               "type": "text",
               "default": ""
             },
@@ -2586,7 +2586,7 @@
               "label": "Instancia",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Instâncias (ex.: [1], [2], [1, 2]).",
               "type": "text",
               "default": ""
             },
@@ -2595,7 +2595,7 @@
               "label": "Numero processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número CNJ.",
               "type": "text",
               "default": ""
             },
@@ -2604,7 +2604,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "ID do órgão julgador.",
               "type": "text",
               "default": ""
             },
@@ -2613,7 +2613,7 @@
               "label": "Orgao julgador colegiado",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "ID do órgão colegiado.",
               "type": "text",
               "default": ""
             },
@@ -2622,7 +2622,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Nome do relator.",
               "type": "text",
               "default": ""
             },
@@ -2640,7 +2640,7 @@
               "label": "Termo exato",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Busca por termo exato.",
               "type": "checkbox",
               "default": false
             },
@@ -2649,7 +2649,7 @@
               "label": "Tipo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Tipos de documento. Default backend [\"EMENTA\"]. O backend compara o valor exato, com acento e em maiúsculas: \"EMENTA\", \"ACÓRDÃO\", \"DECISÃO\", \"SENTENÇA\" e \"VOTO\". \"ACORDAO\" ou \"ementa\" devolvem zero resultados.",
               "type": "text",
               "default": ""
             },
@@ -2678,7 +2678,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": null,
+              "help": "Default True. Com paginas=None, a busca com mais de 10.000 resultados é dividida em janelas de data de julgamento que cabem no teto do portal, da mais recente para a mais antiga, e todas são baixadas: a ordem por relevância vale dentro de cada janela, não entre elas, e a soma pode diferir do total inicial, porque o portal segue indexando. A primeira divisão emite UserWarning com o total e o número aproximado de requisições (~1 s cada, 10 resultados por página). O dia que sozinho passa do teto vem até o teto, com UserWarning. Com False, None baixa as 1000 primeiras páginas e emite UserWarning. Sem efeito com paginas explícito.",
               "type": "checkbox",
               "default": true
             }
@@ -2710,7 +2710,7 @@
               "label": "Especie",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Códigos do tipo de decisão (ex.: [\"ACORDAO\"]). Backend: menuinicial:tipoEspecieList.",
               "type": "text",
               "default": ""
             },
@@ -2719,7 +2719,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Códigos do órgão julgador (ex.: [\"PRIMEIRA_TURMA_CIVEL\"]). Backend: menuinicial:tipoOrgaoList.",
               "type": "text",
               "default": ""
             },
@@ -2728,7 +2728,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Lista de nomes regimentais de magistrados (ex.: [\"ALMIRO PADILHA\", \"ERICK LINHARES\"]). O backend usa um SelectManyCheckbox (menuinicial:relatorList) cujos values são beans Java serializados; o scraper baixa o form GET inicial e resolve cada nome regimental para o bean correspondente. Match sem diferença de acento, caixa e espaços - \"cristovao suter\", \" Cristóvão Suter \" e \"CRISTÓVÃO SUTER\" resolvem para o mesmo magistrado. ValueError se algum nome não bater (a mensagem lista os nomes na forma canônica: UPPERCASE com acento). Refs #158.",
               "type": "text",
               "default": ""
             },
@@ -2789,7 +2789,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Código do assunto (coluna cod_assunto_cnj).",
               "type": "text",
               "default": ""
             },
@@ -2798,7 +2798,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Código da classe processual (coluna cod_classe_cnj do resultado; 460 é Recurso Inominado).",
               "type": "text",
               "default": ""
             },
@@ -2807,7 +2807,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Código do órgão julgador (coluna cod_org_julg).",
               "type": "text",
               "default": ""
             },
@@ -2816,7 +2816,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Código do relator (coluna cod_relator); casa com o relator ou com o redator do acórdão. Nestes quatro filtros, o portal aceita só o código: um nome levanta ValidationError.",
               "type": "text",
               "default": ""
             },
@@ -2834,7 +2834,7 @@
               "label": "Secao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"civel\", \"crime\" ou None (as duas), sem distinção de caixa nem de acento (\"Cível\" vale). Outro valor levanta ValidationError.",
               "type": "select",
               "options": [
                 "civel",
@@ -2847,7 +2847,7 @@
               "label": "Tipo processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Tipo de processo.",
               "type": "text",
               "default": ""
             },
@@ -2856,7 +2856,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Fim do intervalo de julgamento, nos mesmos formatos.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2866,7 +2866,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Início do intervalo de julgamento. Aceita DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2876,7 +2876,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Fim do intervalo de publicação, nos mesmos formatos.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2886,7 +2886,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Início do intervalo de publicação, nos mesmos formatos.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2919,7 +2919,7 @@
               "label": "Buscar em",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Onde procurar pesquisa: \"ementa\" (default; None também) ou \"inteiro_teor\" (texto integral da decisão, que inclui a ementa). Outro valor levanta ValidationError.",
               "type": "select",
               "options": [
                 "ementa",
@@ -2932,7 +2932,7 @@
               "label": "Processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Filtro por número do processo.",
               "type": "text",
               "default": ""
             },
@@ -3267,7 +3267,7 @@
               "label": "Numero processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Filtro por número CNJ do processo.",
               "type": "text",
               "default": ""
             },
@@ -3276,7 +3276,7 @@
               "label": "Ordenacao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"DESC\" (mais recentes, default), \"ASC\" (mais antigos), \"RELEV\" (mais relevantes).",
               "type": "select",
               "options": [
                 "ASC",
@@ -3299,7 +3299,7 @@
               "label": "Soementa",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Se True, restringe busca ao texto da ementa.",
               "type": "checkbox",
               "default": false
             },
@@ -3308,7 +3308,7 @@
               "label": "Tipo documento",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "\"acordaos\" (default), \"decisoes\" ou \"sentencas\".",
               "type": "select",
               "options": [
                 "acordaos",
@@ -3322,7 +3322,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Data final (mesmos formatos).",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3332,7 +3332,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Data inicial. Aceita DD/MM/YYYY, DD-MM-YYYY, YYYY-MM-DD, YYYY/MM/DD, date ou datetime.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""

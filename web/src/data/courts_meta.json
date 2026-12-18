@@ -54,7 +54,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca. Backend: cdComarca (single-value, não aceita lista).",
+              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -230,7 +230,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca. Backend: cdComarca (single-value, não aceita lista).",
+              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -406,7 +406,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca. Backend: cdComarca (single-value, não aceita lista).",
+              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -737,7 +737,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca. Backend: cdComarca (single-value, não aceita lista).",
+              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -1423,7 +1423,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca. Backend: cdComarca (single-value, não aceita lista).",
+              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -3013,7 +3013,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) interno(s) do assunto.",
+              "help": "ID(s) interno(s) do assunto. Só no eSAJ.",
               "type": "tree",
               "tree": {
                 "endpoint": "cjsg",
@@ -3036,7 +3036,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) interno(s) da classe processual.",
+              "help": "ID(s) interno(s) da classe processual. Só no eSAJ.",
               "type": "tree",
               "tree": {
                 "endpoint": "cjsg",
@@ -3050,7 +3050,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca (um só).",
+              "help": "ID interno da comarca (uma só), o id de nível 1 de listar_varas. Backend: dados.comarcas[0].cdComarca. Só no eSAJ.",
               "type": "text",
               "default": ""
             },
@@ -3059,16 +3059,30 @@
               "label": "Termo na ementa",
               "required": false,
               "advanced": false,
-              "help": "Termo buscado especificamente na ementa.",
+              "help": "Termo buscado especificamente na ementa. Só no eSAJ.",
               "type": "text",
               "default": ""
+            },
+            {
+              "name": "fonte",
+              "label": "Fonte",
+              "required": false,
+              "advanced": false,
+              "help": "Onde buscar. Default \"esaj\". Com \"eproc\" ou \"ambos\", ementa, classe, assunto, comarca e orgao_julgador, que só o eSAJ entende, levantam ValueError antes de qualquer pedido, e também a busca sem pesquisa, numero_recurso nem data de julgamento.",
+              "type": "select",
+              "options": [
+                "esaj",
+                "eproc",
+                "ambos"
+              ],
+              "default": "esaj"
             },
             {
               "name": "numero_recurso",
               "label": "Numero do recurso",
               "required": false,
               "advanced": false,
-              "help": "Número do recurso (o processo das linhas do resultado), com ou sem máscara. Backend: dados.nuProcOrigem.",
+              "help": "Número do recurso (o processo das linhas do resultado), com ou sem máscara. Backend: dados.nuProcOrigem no eSAJ e txtProcesso no eproc, em que o recurso guarda o número do processo de origem.",
               "type": "text",
               "default": ""
             },
@@ -3077,7 +3091,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) interno(s) do órgão julgador.",
+              "help": "ID(s) interno(s) do órgão julgador. Só no eSAJ.",
               "type": "tree",
               "tree": {
                 "endpoint": "cjsg",
@@ -3091,7 +3105,7 @@
               "label": "Retomada",
               "required": false,
               "advanced": false,
-              "help": "Pasta da coleta retomável. Cada página lida vai para ela, e repetir a chamada com os mesmos parâmetros e a mesma pasta baixa só as páginas que faltam; com auto_chunk, cada janela vai para a sua parte da pasta, e a janela completa não é pedida de novo. Detalhes em docs/api-conventions.qmd, \"Resumable collection\".",
+              "help": "Pasta da coleta retomável. Cada página lida vai para ela, e repetir a chamada com os mesmos parâmetros e a mesma pasta baixa só as páginas que faltam; com auto_chunk, cada janela (no eproc, cada pedaço) vai para a sua parte da pasta, e a completa não é pedida de novo. Com fonte=\"eproc\" ou \"ambos\", cada fonte grava na sua subpasta, eproc e esaj. Detalhes em docs/api-conventions.qmd, \"Resumable collection\".",
               "type": "text",
               "default": ""
             },
@@ -3133,7 +3147,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": "Default True. Quando o intervalo data_julgamento_* excede 1 ano, divide internamente em janelas, baixa cada uma e concatena com dedup por cd_acordao.",
+              "help": "Default True. No eSAJ, quando o intervalo data_julgamento_* excede 1 ano, divide internamente em janelas, baixa cada uma e concatena com dedup por cd_acordao. No eproc, parte a busca em pedaços de até 100 decisões; com False, traz só a primeira página.",
               "type": "checkbox",
               "default": true
             }
@@ -3151,39 +3165,11 @@
               "default": ""
             },
             {
-              "name": "assunto",
-              "label": "Assunto (ID interno)",
-              "required": false,
-              "advanced": false,
-              "help": "ID(s) internos de assunto. Backend: assuntoTreeSelection.values (CSV).",
-              "type": "tree",
-              "tree": {
-                "endpoint": "cjpg",
-                "campo": "assunto",
-                "multiple": true
-              },
-              "default": []
-            },
-            {
-              "name": "classe",
-              "label": "Classe (ID interno)",
-              "required": false,
-              "advanced": false,
-              "help": "ID(s) internos de classe processual. Backend: classeTreeSelection.values (CSV).",
-              "type": "tree",
-              "tree": {
-                "endpoint": "cjpg",
-                "campo": "classe",
-                "multiple": true
-              },
-              "default": []
-            },
-            {
               "name": "id_processo",
               "label": "Numero do processo (CNJ)",
               "required": false,
               "advanced": false,
-              "help": "Número CNJ formatado para filtrar uma instância especifica. Normalizado via clean_cnj antes do envio.",
+              "help": "Número CNJ, para as decisões de um processo. No eSAJ, normalizado via clean_cnj antes do envio; no eproc, vai em txtProcesso.",
               "type": "text",
               "default": ""
             },
@@ -3192,23 +3178,9 @@
               "label": "Retomada",
               "required": false,
               "advanced": false,
-              "help": "Pasta da coleta retomável. Cada página lida vai para ela, e repetir a chamada com os mesmos parâmetros e a mesma pasta baixa só as páginas que faltam; com auto_chunk, cada janela vai para a sua parte da pasta, e a janela completa não é pedida de novo. Detalhes em docs/api-conventions.qmd, \"Resumable collection\".",
+              "help": "Pasta da coleta retomável. Cada página lida vai para ela, e repetir a chamada com os mesmos parâmetros e a mesma pasta baixa só as páginas que faltam; com auto_chunk, cada janela (no eproc, cada pedaço) vai para a sua parte da pasta. Com fonte=\"eproc\" ou \"ambos\", cada fonte grava na sua subpasta, eproc e esaj. Detalhes em docs/api-conventions.qmd, \"Resumable collection\".",
               "type": "text",
               "default": ""
-            },
-            {
-              "name": "vara",
-              "label": "Vara",
-              "required": false,
-              "advanced": false,
-              "help": "ID(s) internos de vara, no formato em árvore do eSAJ (ex.: \"1-1-1\"). Backend: varasTreeSelection.values (CSV).",
-              "type": "tree",
-              "tree": {
-                "endpoint": "cjpg",
-                "campo": "vara",
-                "multiple": true
-              },
-              "default": []
             },
             {
               "name": "data_julgamento_fim",
@@ -3235,7 +3207,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": "Default True. Quando o intervalo data_julgamento_* excede 1 ano, divide internamente em janelas, baixa cada uma e concatena com dedup por id_processo. Veja a seção \"Auto-chunking\" abaixo.",
+              "help": "Default True. No eSAJ, quando o intervalo data_julgamento_* excede 1 ano, divide internamente em janelas e concatena com dedup por cd_documento. No eproc, parte a busca em pedaços de até 100 decisões; com False, traz só a primeira página.",
               "type": "checkbox",
               "default": true
             }

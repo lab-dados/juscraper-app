@@ -54,7 +54,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
+              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -64,6 +64,15 @@
               "required": false,
               "advanced": false,
               "help": "Termo buscado especificamente na ementa.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "juiz_prolator",
+              "label": "Juiz prolator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do juiz de primeiro grau que deu a decisão recorrida, a coluna id de listar_juizes_prolatores. Backend: dados.juizesProlatores[<i>].codigoJuizTr e .codigoJuizCr.",
               "type": "text",
               "default": ""
             },
@@ -102,6 +111,15 @@
                 "R"
               ],
               "default": "T"
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do relator, a coluna id de listar_relatores; com lista, traz as decisões de qualquer um deles. Backend: dados.agentes[<i>].codigoTr e .codigoCr.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",
@@ -230,7 +248,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
+              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -240,6 +258,15 @@
               "required": false,
               "advanced": false,
               "help": "Termo buscado especificamente na ementa.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "juiz_prolator",
+              "label": "Juiz prolator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do juiz de primeiro grau que deu a decisão recorrida, a coluna id de listar_juizes_prolatores. Backend: dados.juizesProlatores[<i>].codigoJuizTr e .codigoJuizCr.",
               "type": "text",
               "default": ""
             },
@@ -278,6 +305,15 @@
                 "R"
               ],
               "default": "T"
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do relator, a coluna id de listar_relatores; com lista, traz as decisões de qualquer um deles. Backend: dados.agentes[<i>].codigoTr e .codigoCr.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",
@@ -406,7 +442,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
+              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -416,6 +452,15 @@
               "required": false,
               "advanced": false,
               "help": "Termo buscado especificamente na ementa.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "juiz_prolator",
+              "label": "Juiz prolator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do juiz de primeiro grau que deu a decisão recorrida, a coluna id de listar_juizes_prolatores. Backend: dados.juizesProlatores[<i>].codigoJuizTr e .codigoJuizCr.",
               "type": "text",
               "default": ""
             },
@@ -454,6 +499,15 @@
                 "R"
               ],
               "default": "T"
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do relator, a coluna id de listar_relatores; com lista, traz as decisões de qualquer um deles. Backend: dados.agentes[<i>].codigoTr e .codigoCr.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",
@@ -594,7 +648,7 @@
               "label": "Relatores",
               "required": false,
               "advanced": false,
-              "help": "Lista de IDs de relator.",
+              "help": "Lista de nomes de relator, como a coluna relator os traz (completos e em maiúsculas). O portal compara o nome exato: o id do relator, o nome parcial ou em minúsculas não filtram.",
               "type": "text",
               "default": ""
             },
@@ -630,16 +684,7 @@
               "label": "Tipo acordaos",
               "required": false,
               "advanced": false,
-              "help": "Inclui acórdãos (default True).",
-              "type": "checkbox",
-              "default": true
-            },
-            {
-              "name": "tipo_decisoes_monocraticas",
-              "label": "Tipo decisoes monocraticas",
-              "required": false,
-              "advanced": false,
-              "help": "Inclui decisões monocráticas (default True).",
+              "help": "True (default) traz os acórdãos; False traz só as decisões monocráticas, que o portal não mistura aos acórdãos.",
               "type": "checkbox",
               "default": true
             },
@@ -737,7 +782,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
+              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -747,6 +792,15 @@
               "required": false,
               "advanced": false,
               "help": "Termo buscado especificamente na ementa.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "juiz_prolator",
+              "label": "Juiz prolator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do juiz de primeiro grau que deu a decisão recorrida, a coluna id de listar_juizes_prolatores. Backend: dados.juizesProlatores[<i>].codigoJuizTr e .codigoJuizCr.",
               "type": "text",
               "default": ""
             },
@@ -785,6 +839,15 @@
                 "R"
               ],
               "default": "T"
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do relator, a coluna id de listar_relatores; com lista, traz as decisões de qualquer um deles. Backend: dados.agentes[<i>].codigoTr e .codigoCr.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",
@@ -1006,7 +1069,7 @@
               "label": "Busca exata",
               "required": false,
               "advanced": false,
-              "help": "Se True, faz busca exata.",
+              "help": "Se True, busca a expressão exata: o termo vai entre aspas, como na \"Busca Exata\" do portal.",
               "type": "checkbox",
               "default": false
             },
@@ -1024,7 +1087,7 @@
               "label": "Core",
               "required": false,
               "advanced": false,
-              "help": "Core do Solr a consultar: pje2g (default), pje2g_mono, legado, turma_recursal_legado. Para o primeiro grau (pje1g), usar cjpg.",
+              "help": "Core do Solr a consultar: pje2g (default), pje2g_mono, legado, turma_recursal_legado. Para o primeiro grau (pje1g), usar cjpg. Os cores legados filtram por relator e orgao_julgador, e o turma_recursal_legado também por classe; neles, os demais filtros levantam ValidationError.",
               "type": "select",
               "options": [
                 "pje2g",
@@ -1080,7 +1143,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome do magistrado (exato, em maiúsculas).",
+              "help": "Nome do magistrado (exato, em maiúsculas), como na coluna relator.",
               "type": "text",
               "default": ""
             },
@@ -1149,7 +1212,7 @@
               "label": "Busca exata",
               "required": false,
               "advanced": false,
-              "help": "Se True, faz busca exata.",
+              "help": "Se True, busca a expressão exata: o termo vai entre aspas, como na \"Busca Exata\" do portal.",
               "type": "checkbox",
               "default": false
             },
@@ -1163,11 +1226,11 @@
               "default": ""
             },
             {
-              "name": "jurisdicao",
-              "label": "Jurisdicao",
+              "name": "comarca",
+              "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Jurisdição.",
+              "help": "Comarca, com acento, como na coluna comarca (ex.: \"Vitória\").",
               "type": "text",
               "default": ""
             },
@@ -1423,7 +1486,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca (uma só, não aceita lista). No TJMS e no TJSP, é o id de nível 1 de listar_varas(). Backend: dados.comarcas[0].cdComarca.",
+              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -1433,6 +1496,15 @@
               "required": false,
               "advanced": false,
               "help": "Termo buscado especificamente na ementa.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "juiz_prolator",
+              "label": "Juiz prolator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do juiz de primeiro grau que deu a decisão recorrida, a coluna id de listar_juizes_prolatores. Backend: dados.juizesProlatores[<i>].codigoJuizTr e .codigoJuizCr.",
               "type": "text",
               "default": ""
             },
@@ -1471,6 +1543,15 @@
                 "R"
               ],
               "default": "T"
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do relator, a coluna id de listar_relatores; com lista, traz as decisões de qualquer um deles. Backend: dados.agentes[<i>].codigoTr e .codigoCr.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",
@@ -1709,19 +1790,6 @@
               "default": ""
             },
             {
-              "name": "buscar_em",
-              "label": "Buscar em",
-              "required": false,
-              "advanced": false,
-              "help": "Onde procurar pesquisa: \"ementa\" (default; None também) ou \"inteiro_teor\" (texto integral da decisão, que inclui a ementa), as duas opções do portal. Outro valor levanta ValidationError. Em 26/11/2026, a API ignorava a escolha, também no site: as duas procuravam o termo na ementa e no inteiro teor e traziam o mesmo resultado.",
-              "type": "select",
-              "options": [
-                "ementa",
-                "inteiro_teor"
-              ],
-              "default": "ementa"
-            },
-            {
               "name": "classe",
               "label": "Classe (ID interno)",
               "required": false,
@@ -1744,22 +1812,9 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "Lista de origens (default backend: [\"tribunal de justica do estado do para\"]).",
+              "help": "Lista de origens: \"tribunal de justiça do estado do pará\" (default) e \"turmas recursais dos juizados especiais\".",
               "type": "text",
               "default": ""
-            },
-            {
-              "name": "query_type",
-              "label": "Query type",
-              "required": false,
-              "advanced": false,
-              "help": "\"free\" (default) ou \"anywords\".",
-              "type": "select",
-              "options": [
-                "free",
-                "anywords"
-              ],
-              "default": "free"
             },
             {
               "name": "relator",
@@ -1811,7 +1866,7 @@
               "label": "Tipo",
               "required": false,
               "advanced": false,
-              "help": "Lista de tipos de decisão (default backend: [\"acordao\", \"decisao monocratica\"]).",
+              "help": "Lista de tipos de decisão: \"acórdão\" e \"decisão monocrática\" (default: os dois). Em origem e tipo, maiúsculas não importam, mas o portal devolve 0 resultados para o valor sem acento ou fora da lista, e o juscraper levanta ValidationError antes do pedido.",
               "type": "text",
               "default": ""
             },
@@ -1820,7 +1875,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime.",
+              "help": "DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime. O índice do portal grava a data que falta como 01/01/1970, e quase todas as decisões monocráticas julgadas desde 2022 estão assim (18/12/2026): o filtro as deixa de fora e, com decisões monocráticas no tipo, emite FiltroDeDataIncompletoWarning. A data delas está na coluna data_documento, que o portal não filtra.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1840,7 +1895,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "nos mesmos formatos.",
+              "help": "nos mesmos formatos. A maior parte das decisões não tem data de publicação no índice (nos acórdãos, só parte dos publicados em 2026), e o filtro emite FiltroDeDataIncompletoWarning.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1892,7 +1947,7 @@
               "label": "Decisoes",
               "required": false,
               "advanced": false,
-              "help": "Se True, inclui decisões monocráticas.",
+              "help": "Se True, traz só as decisões monocráticas, sem os acórdãos (é o seletor \"Decisões Monocráticas\" do portal). Default False: a busca padrão do portal.",
               "type": "checkbox",
               "default": false
             },
@@ -1919,7 +1974,7 @@
               "label": "Id origem",
               "required": false,
               "advanced": false,
-              "help": "Filtro de origem. \"8,2\" para todos (default), \"8\" para Turmas Recursais, \"2\" para Tribunal Pleno/Câmaras.",
+              "help": "Filtro de origem. \"8,2\" para todos (default), \"8\" para Turmas Recursais, \"2\" para Tribunal Pleno/Câmaras. O índice do portal quase não marca a origem das turmas: em 17/12/2026, \"8\" trazia 13 decisões em todo o acervo. Para as turmas recursais, filtre por id_orgao_julgador.",
               "type": "select",
               "options": [
                 "8",
@@ -2159,8 +2214,15 @@
               "label": "Tipo",
               "required": false,
               "advanced": false,
-              "help": "Tipo de decisão. Opções: \"Acordao\", \"Decisao Terminativa\", \"Sumula\".",
-              "type": "text",
+              "help": "Tipo de decisão, com os valores do formulário do portal, acentos inclusive: \"Acórdão\", \"Decisão Terminativa\", \"Súmula\" ou \"Tese de Turma de Uniformização\"; vazio busca todos.",
+              "type": "select",
+              "options": [
+                "",
+                "Acórdão",
+                "Decisão Terminativa",
+                "Súmula",
+                "Tese de Turma de Uniformização"
+              ],
               "default": ""
             },
             {
@@ -2306,7 +2368,7 @@
               "label": "Magistrado codigo",
               "required": false,
               "advanced": false,
-              "help": "IDs internos do magistrado, separados por vírgula. Backend: hfCodMags.",
+              "help": "IDs internos do magistrado, separados por \";\". Backend: hfCodMags.",
               "type": "text",
               "default": ""
             },
@@ -2315,7 +2377,7 @@
               "label": "Orgao codigo",
               "required": false,
               "advanced": false,
-              "help": "IDs internos do órgão julgador, separados por vírgula. Backend: hfCodOrgs.",
+              "help": "IDs internos do órgão julgador, separados por \";\". Backend: hfCodOrgs.",
               "type": "text",
               "default": ""
             },
@@ -2419,6 +2481,24 @@
               "default": "ementa"
             },
             {
+              "name": "classe",
+              "label": "Classe (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Nome da classe judicial, como o portal o mostra (\"APELAÇÃO CÍVEL\").",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "colegiado",
+              "label": "Colegiado",
+              "required": false,
+              "advanced": false,
+              "help": "Nome do colegiado, como o portal o mostra (\"Primeira Câmara Cível\").",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "decisoes",
               "label": "Decisoes",
               "required": false,
@@ -2448,42 +2528,6 @@
               "default": ""
             },
             {
-              "name": "id_classe",
-              "label": "Id classe",
-              "required": false,
-              "advanced": false,
-              "help": "ID da classe judicial.",
-              "type": "text",
-              "default": ""
-            },
-            {
-              "name": "id_colegiado",
-              "label": "Id colegiado",
-              "required": false,
-              "advanced": false,
-              "help": "ID do colegiado.",
-              "type": "text",
-              "default": ""
-            },
-            {
-              "name": "id_orgao_julgador",
-              "label": "Id orgao julgador",
-              "required": false,
-              "advanced": false,
-              "help": "ID do órgão julgador.",
-              "type": "text",
-              "default": ""
-            },
-            {
-              "name": "id_relator",
-              "label": "Id relator",
-              "required": false,
-              "advanced": false,
-              "help": "ID do relator.",
-              "type": "text",
-              "default": ""
-            },
-            {
               "name": "jurisdicoes",
               "label": "Jurisdicoes",
               "required": false,
@@ -2503,6 +2547,24 @@
               "required": false,
               "advanced": false,
               "help": "Número CNJ do processo.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "orgao_julgador",
+              "label": "Orgao julgador (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Nome do órgão julgador, como o portal o mostra (\"Gabinete 2 da 3ª Turma Recursal\").",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "Nome do relator, como o portal o mostra (\"PAULO LUCIANO MAIA MARQUES\").",
               "type": "text",
               "default": ""
             },
@@ -2595,7 +2657,7 @@
               "label": "Numero processo",
               "required": false,
               "advanced": false,
-              "help": "Número CNJ.",
+              "help": "Número CNJ, com ou sem a máscara.",
               "type": "text",
               "default": ""
             },
@@ -2706,11 +2768,20 @@
               "default": ""
             },
             {
-              "name": "especie",
-              "label": "Especie",
+              "name": "classe",
+              "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Códigos do tipo de decisão (ex.: [\"ACORDAO\"]). Backend: menuinicial:tipoEspecieList.",
+              "help": "Nome da \"Espécie de Recurso\", como no formulário (ex.: \"Apelação Cível\", que a coluna classe traz como \"AC - Apelação Cível\"). Mesmo match do relator; ValueError se o nome não bater. Backend: menuinicial:tipoClasseList, com o código da opção.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "numero_processo",
+              "label": "Numero processo",
+              "required": false,
+              "advanced": false,
+              "help": "Número do processo, CNJ (20 dígitos) ou SISCOM (13), com ou sem máscara. Backend: menuinicial:numProcesso, só com os dígitos.",
               "type": "text",
               "default": ""
             },
@@ -2728,7 +2799,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Lista de nomes regimentais de magistrados (ex.: [\"ALMIRO PADILHA\", \"ERICK LINHARES\"]). O backend usa um SelectManyCheckbox (menuinicial:relatorList) cujos values são beans Java serializados; o scraper baixa o form GET inicial e resolve cada nome regimental para o bean correspondente. Match sem diferença de acento, caixa e espaços - \"cristovao suter\", \" Cristóvão Suter \" e \"CRISTÓVÃO SUTER\" resolvem para o mesmo magistrado. ValueError se algum nome não bater (a mensagem lista os nomes na forma canônica: UPPERCASE com acento). Refs #158.",
+              "help": "Lista de nomes regimentais de magistrados, como na coluna relator (ex.: [\"ALMIRO PADILHA\", \"ERICK LINHARES\"]). Vale para as três listas do formulário: 2º grau (menuinicial:relatorList), Turma Recursal (relatorList2) e magistrados aposentados e ex-convocados (relatorList3), e nomes de listas diferentes vão juntos. Os values dessas listas são beans Java serializados; o scraper baixa o form GET inicial e resolve cada nome regimental para o bean correspondente. Match sem diferença de acento, caixa e espaços - \"cristovao suter\", \" Cristóvão Suter \" e \"CRISTÓVÃO SUTER\" resolvem para o mesmo magistrado. ValueError se algum nome não bater (a mensagem lista os nomes na forma canônica: UPPERCASE com acento). Antes da busca, o scraper marca os relatores no servidor com o AJAX que o checkbox de cada lista dispara; sem ele, o servidor ignora o filtro. Refs #158.",
               "type": "text",
               "default": ""
             },
@@ -2746,7 +2817,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime. Backend: menuinicial:datainicial_input / menuinicial:datafinal_input.",
+              "help": "DD/MM/AAAA, DD-MM-AAAA, AAAA-MM-DD, AAAA/MM/DD, date ou datetime. Backend: menuinicial:datainicial_input / menuinicial:datafinal_input, com menuinicial:tipoProcedimento=JULGAMENTO.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2754,6 +2825,26 @@
             {
               "name": "data_julgamento_inicio",
               "label": "Julgamento - inicio",
+              "required": false,
+              "advanced": false,
+              "help": null,
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_publicacao_fim",
+              "label": "Publicacao - fim",
+              "required": false,
+              "advanced": false,
+              "help": "Mesmos formatos. O portal tem um intervalo de datas só: vai nos mesmos campos, com menuinicial:tipoProcedimento=PUBLICACAO, e não pode vir junto com data_julgamento_* (ValidationError).",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_publicacao_inicio",
+              "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
               "help": null,
@@ -3050,7 +3141,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID interno da comarca (uma só), o id de nível 1 de listar_varas. Backend: dados.comarcas[0].cdComarca. Só no eSAJ.",
+              "help": "ID(s) da(s) comarca(s), o id de nível 1 de listar_varas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca. Só no eSAJ.",
               "type": "text",
               "default": ""
             },
@@ -3068,7 +3159,7 @@
               "label": "Fonte",
               "required": false,
               "advanced": false,
-              "help": "Onde buscar. Default \"esaj\". Com \"eproc\" ou \"ambos\", ementa, classe, assunto, comarca e orgao_julgador, que só o eSAJ entende, levantam ValueError antes de qualquer pedido, e também a busca sem pesquisa, numero_recurso nem data de julgamento.",
+              "help": "Onde buscar. Default \"esaj\". Com \"eproc\" ou \"ambos\", ementa, classe, assunto, comarca, orgao_julgador, relator e juiz_prolator, que só o eSAJ entende, levantam ValueError antes de qualquer pedido, e também a busca sem pesquisa, numero_recurso nem data de julgamento.",
               "type": "select",
               "options": [
                 "esaj",
@@ -3076,6 +3167,15 @@
                 "ambos"
               ],
               "default": "esaj"
+            },
+            {
+              "name": "juiz_prolator",
+              "label": "Juiz prolator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do juiz de primeiro grau que deu a decisão recorrida, a coluna id de listar_juizes_prolatores. Só no eSAJ.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "numero_recurso",
@@ -3099,6 +3199,15 @@
                 "multiple": true
               },
               "default": []
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "id(s) do relator, a coluna id de listar_relatores; com lista, traz as decisões de qualquer um deles. O mesmo id vale em segundo grau e no colégio recursal. Só no eSAJ.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",

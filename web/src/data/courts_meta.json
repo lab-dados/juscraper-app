@@ -54,7 +54,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
+              "help": "ID(s) da(s) comarca(s), a coluna id de listar_comarcas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -248,7 +248,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
+              "help": "ID(s) da(s) comarca(s), a coluna id de listar_comarcas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -442,7 +442,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
+              "help": "ID(s) da(s) comarca(s), a coluna id de listar_comarcas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -782,7 +782,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
+              "help": "ID(s) da(s) comarca(s), a coluna id de listar_comarcas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -1329,6 +1329,24 @@
               "default": ""
             },
             {
+              "name": "assunto",
+              "label": "Assunto (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Caminho do assunto, como no formulário (ex.: \"CIVIL > Responsabilidade Civil > Indenização por Dano Moral\"), ou só o último nível, quando ele não se repete em outro caminho. A tabela não traz o assunto. Backend: listaAssunto.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "classe",
+              "label": "Classe (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Nome da classe, como no formulário e na coluna tipo_ato (ex.: \"Apelação Cível\"). Backend: listaClasse.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "order_by",
               "label": "Order by",
               "required": false,
@@ -1346,6 +1364,15 @@
               "default": 2
             },
             {
+              "name": "orgao_julgador",
+              "label": "Orgao julgador (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Nome do órgão julgador, como no formulário (ex.: \"1ª CÂMARA CÍVEL\"); com lista, traz os acórdãos de qualquer um deles. A tabela não traz o órgão. Backend: listaOrgaoJulgador, com o código de cada opção. Basta sem pesquisa.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "pesquisar_por",
               "label": "Pesquisar por",
               "required": false,
@@ -1357,6 +1384,15 @@
                 "acordao"
               ],
               "default": "ementa"
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "Nome do relator, como no formulário ou na coluna relator, com ou sem o \"Des.(a)\" (ex.: \"Newton Teixeira Carvalho\"). Backend: listaRelator. Basta sem pesquisa.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",
@@ -1486,7 +1522,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) da(s) comarca(s); com lista, as de qualquer uma. No TJMS e no TJSP, o id de nível 1 de listar_varas(). Backend: dados.comarcas[<i>].cdComarca.",
+              "help": "ID(s) da(s) comarca(s), a coluna id de listar_comarcas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca.",
               "type": "text",
               "default": ""
             },
@@ -1652,7 +1688,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome da classe processual, como aparece na coluna classe (ex.: \"Apelação Cível\"), com a mesma normalização de relator. A API casa só o nome exato: \"Apelação\" e \"Apelação Cível\" são classes distintas, e nome que não existe devolve busca vazia. Uma lista soma as classes ([\"Apelação Cível\", \"Agravo de Instrumento\"]); nela, o nome que não existe é ignorado, sem aviso. Texto com vírgula levanta ValidationError: a classe com vírgula no nome vai dentro de uma lista ([\"Exceção de Incompetência, Suspeição e Impedimento\"]), e chega à API com a vírgula trocada por U+FF0C, a forma que filtrou essas classes em 16/11/2026. Lista sem nomes levanta ValidationError. None não filtra.",
+              "help": "Nome da classe processual, como aparece na coluna classe (ex.: \"Apelação Cível\"), com a mesma normalização de relator. A API casa só o nome exato: \"Apelação\" e \"Apelação Cível\" são classes distintas, e nome que não existe devolve busca vazia. Uma lista soma as classes ([\"Apelação Cível\", \"Agravo de Instrumento\"]); nela, o nome que não existe é ignorado, sem aviso. Texto com vírgula levanta ValidationError: a classe com vírgula no nome vai dentro de uma lista ([\"Exceção de Incompetência, Suspeição e Impedimento\"]), e chega à API com a vírgula trocada por U+FF0C, a forma que filtrou essas classes em 16/11/2026. Item vazio ou só de espaços na lista levanta ValidationError. None, [] e texto em branco não filtram.",
               "type": "list",
               "default": []
             },
@@ -1915,7 +1951,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": "Default True. Acima de 10.000 resultados, o portal informa 10.000 (com excedeuLimiteTecnico) e não diz o total real. Com paginas=None, a busca que chega a esse número é dividida em janelas de data de julgamento que cabem no teto, da mais recente para a mais antiga, e todas são baixadas; a busca sem data começa no ano 1, porque o índice tem datas como 0015. A ordem pedida em sort_by vale dentro de cada janela, não entre elas. A primeira divisão emite UserWarning com o mínimo de requisições, e a coleta de um termo amplo pode ser muito longa. O dia que sozinho fica no teto vem até 10.000 decisões, com UserWarning: em 01/12/2026, mais de 10.000 decisões do índice tinham data de julgamento 01/01/1970. Ficam fora de toda janela a decisão sem data de julgamento e a datada depois de hoje (20 em 01/12/2026, como o ano 8201), sem aviso, porque a contagem no teto não permite conferir a soma das janelas. A decisão que reaparece em outra janela sai uma vez só. Se uma requisição falha depois de outra página baixada, levanta ColetaParcialError, com a busca dividida ou não: .resultado traz o DataFrame do que foi baixado (também em cjsg_download), e a mensagem diz o intervalo de datas ou as páginas que faltam. Com False, None baixa as 400 primeiras páginas e emite UserWarning quando a contagem chega ao teto. Sem efeito com paginas explícito.",
+              "help": "Default True. Acima de 10.000 resultados, o portal informa 10.000 (com excedeuLimiteTecnico) e não diz o total real. Com paginas=None, a busca que chega a esse número é dividida em janelas de data de julgamento que cabem no teto, da mais recente para a mais antiga, e todas são baixadas; a busca sem data começa no ano 1, porque o índice tem datas como 0015. A ordem pedida em sort_by vale dentro de cada janela, não entre elas. A primeira divisão emite UserWarning com o mínimo de requisições, e a coleta de um termo amplo pode ser muito longa. O dia que sozinho fica no teto, como 01/01/1970, onde o índice põe a decisão sem data de julgamento (118.505 do Tribunal de Justiça em 18/12/2026), é baixado em pedaços restritos por origem, relator, órgão julgador colegiado e classe, com as contagens que o portal manda na resposta, até cada um caber no teto. O pedaço que nenhum desses filtros parte vem até 10.000 decisões, com UserWarning, e as decisões das classes que a contagem do portal não traz (só as 10 mais frequentes) ficam de fora, com outro, ao fim da coleta. Ficam fora de toda janela a decisão sem data de julgamento e a datada depois de hoje (20 em 01/12/2026, como o ano 8201), sem aviso, porque a contagem no teto não permite conferir a soma das janelas. A decisão que reaparece em outra janela sai uma vez só. Se uma requisição falha depois de outra página baixada, levanta ColetaParcialError, com a busca dividida ou não: .resultado traz o DataFrame do que foi baixado (também em cjsg_download), e a mensagem diz o intervalo de datas ou as páginas que faltam. Com False, None baixa as 400 primeiras páginas e emite UserWarning quando a contagem chega ao teto. Sem efeito com paginas explícito.",
               "type": "checkbox",
               "default": true
             }
@@ -2067,7 +2103,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Código CNJ do assunto, como no dropdown do formulário.",
+              "help": "Código CNJ do assunto, como na lista do formulário. Fora dela, ValueError.",
               "type": "text",
               "default": ""
             },
@@ -2076,7 +2112,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Código CNJ da classe, como no dropdown do formulário.",
+              "help": "Código CNJ da classe, como na lista do formulário (\"198\", apelação cível). Fora dela, ValueError.",
               "type": "text",
               "default": ""
             },
@@ -2085,16 +2121,20 @@
               "label": "Meio tramitacao",
               "required": false,
               "advanced": false,
-              "help": "\"FISICO\" ou \"ELETRONICO\", que faz uma busca só; sozinho, não basta como critério. Sem ele (ou em branco), o raspador faz duas buscas, a dos processos físicos e depois a dos eletrônicos, e junta as linhas; a coluna meio_tramitacao diz de qual veio cada uma. A opção \"Ambos\" do portal não serve: em 01/12/2026, também no navegador, \"dano moral\" e classe=\"202\" trouxeram com ela só os processos físicos (535 agravos, contra 1000 eletrônicos). Com as duas buscas, paginas vale para cada meio (paginas=1 traz a página 1 dos físicos e a dos eletrônicos, até 10 linhas), e o número de requisições dobra. Um meio sem documentos é comum (as monocráticas de \"dano moral\" vieram só nos físicos; os acórdãos de \"dano\" julgados em 15/01/2025, só nos eletrônicos) e não gera aviso.",
-              "type": "text",
-              "default": ""
+              "help": "Sem ele (ou em branco), os dois meios, numa busca só.",
+              "type": "select",
+              "options": [
+                "FISICO",
+                "ELETRONICO"
+              ],
+              "default": "FISICO"
             },
             {
               "name": "relator",
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome do relator (deve bater exatamente com o valor do dropdown do formulário; fora dele, BuscaRecusadaError).",
+              "help": "Nome do relator, como na lista do formulário; sem diferença de caixa nem de acento, mas inteiro. Fora da lista, ValueError.",
               "type": "text",
               "default": ""
             },
@@ -2103,7 +2143,7 @@
               "label": "Retomada",
               "required": false,
               "advanced": false,
-              "help": "Pasta da coleta retomável. Cada página lida vai para ela, e repetir a chamada com os mesmos parâmetros e a mesma pasta baixa só as páginas que faltam; na busca dividida por data, a janela completa não é aberta de novo. Sem meio_tramitacao, cada meio grava na sua parte da pasta. Cada retomada abre de novo a busca de cada meio (três requisições), para ler o total de agora. Detalhes em docs/api-conventions.qmd, \"Resumable collection\".",
+              "help": "Pasta da coleta retomável. Cada página lida vai para ela, e repetir a chamada com os mesmos parâmetros e a mesma pasta baixa só as páginas que faltam; na busca dividida por data, a janela completa não é aberta de novo. Detalhes em docs/api-conventions.qmd, \"Resumable collection\".",
               "type": "text",
               "default": ""
             },
@@ -2112,7 +2152,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": "\"acordaos\" (default), \"monocraticas\" ou \"todos\". A busca marca sempre os dois tipos e passa pela página de escolha (escolhaResultado.xhtml), que traz a contagem de cada um, e o tipo pedido é escolhido nela. A busca de um tipo só perdia documentos: em janeiro de 2010, \"dano moral\" nos físicos dava 38 acórdãos, e pela escolha 39, os mesmos e mais um (01/12/2026). Com \"todos\", vêm os acórdãos e depois as monocráticas de cada busca (de cada meio e de cada janela da divisão por data), baixados na mesma sessão; paginas vale para cada tipo (paginas=1 traz até 5 acórdãos e 5 monocráticas por meio). As linhas de acórdão têm acordao, e as de monocrática, decisao.",
+              "help": "\"acordaos\" (default), \"monocraticas\" ou \"todos\", numa busca só.",
               "type": "select",
               "options": [
                 "acordaos",
@@ -2126,7 +2166,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Data final de julgamento (mesmos formatos de data_julgamento_inicio).",
+              "help": "Data final de julgamento (mesmos formatos de data_julgamento_inicio), inclusiva.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2146,7 +2186,7 @@
               "label": "Dividir intervalos longos automaticamente",
               "required": false,
               "advanced": true,
-              "help": "Default True. O portal entrega no máximo 1000 documentos por busca, somados acórdãos e monocráticas, e só depois separa os tipos: a contagem de um tipo só pode ficar bem abaixo de 1000, até em zero, numa busca cortada (em 01/12/2026, as monocráticas de \"dano moral\" em 2025 davam \"Nenhum documento encontrado\", com 107 só em janeiro). Com paginas=None, a busca cuja escolha soma 1000 é dividida em janelas de data de julgamento que caibam no teto, da mais recente para a mais antiga, e baixada inteira; a primeira divisão emite UserWarning. Sem data inicial, as janelas começam em 01/01/1979 (o acórdão mais antigo do acervo é de 22/10/1979). Cada janela abre uma busca nova, com duas requisições a mais que a paginação. O dia que sozinho chega ao teto vem até 1000 documentos, com UserWarning. Se uma requisição falha depois de outra página baixada, também no dia único, levanta ColetaParcialError: .resultado traz o que foi baixado, e a mensagem, o intervalo ou as páginas. Com False, None baixa a lista como o portal a entrega e emite UserWarning quando a busca chega ao teto. Sem efeito com paginas explícito. Sem meio_tramitacao, vale para cada meio.",
+              "help": "Default True. Com paginas=None, a busca cuja contagem chega ao teto de 10.000 é dividida em janelas de data de julgamento que caibam nele, da mais recente para a mais antiga, e baixada inteira; a primeira divisão emite UserWarning. Sem data inicial, as janelas começam em 01/01/1979 (a decisão mais antiga do acervo é de 22/10/1979). O dia que sozinho chega ao teto vem até 10.000 decisões, com UserWarning. Se uma requisição falha depois de outra página baixada, levanta ColetaParcialError: .resultado traz o que foi baixado, e a mensagem, o intervalo ou as páginas. Com False, None baixa a lista até o teto e emite UserWarning quando a busca chega a ele. Sem efeito com paginas explícito.",
               "type": "checkbox",
               "default": true
             }
@@ -2639,7 +2679,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome da classe judicial.",
+              "help": "Nome da classe judicial, inteiro e com acento, como na coluna classe (\"APELAÇÃO CÍVEL\"); maiúsculas ou minúsculas.",
               "type": "text",
               "default": ""
             },
@@ -3141,7 +3181,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID(s) da(s) comarca(s), o id de nível 1 de listar_varas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca. Só no eSAJ.",
+              "help": "ID(s) da(s) comarca(s), a coluna id de listar_comarcas; com lista, as de qualquer uma. Backend: dados.comarcas[<i>].cdComarca. Só no eSAJ.",
               "type": "text",
               "default": ""
             },

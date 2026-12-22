@@ -81,7 +81,7 @@
               "label": "Numero do recurso",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número do recurso (a coluna ``processo``), com ou sem máscara.",
               "type": "text",
               "default": ""
             },
@@ -135,7 +135,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``\"acordao\"``, os acórdãos; ``\"monocratica\"``, as decisões monocráticas.",
               "type": "select",
               "options": [
                 "acordao",
@@ -148,7 +148,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -158,7 +158,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -168,7 +168,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -178,7 +178,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -275,7 +275,7 @@
               "label": "Numero do recurso",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número do recurso (a coluna ``processo``), com ou sem máscara.",
               "type": "text",
               "default": ""
             },
@@ -329,7 +329,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``\"acordao\"``, os acórdãos; ``\"monocratica\"``, as decisões monocráticas.",
               "type": "select",
               "options": [
                 "acordao",
@@ -342,7 +342,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -352,7 +352,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -362,7 +362,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -372,7 +372,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -469,7 +469,7 @@
               "label": "Numero do recurso",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número do recurso (a coluna ``processo``), com ou sem máscara.",
               "type": "text",
               "default": ""
             },
@@ -523,7 +523,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``\"acordao\"``, os acórdãos; ``\"monocratica\"``, as decisões monocráticas.",
               "type": "select",
               "options": [
                 "acordao",
@@ -536,7 +536,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -546,7 +546,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -556,7 +556,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -566,7 +566,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -648,7 +648,7 @@
               "label": "Relatores",
               "required": false,
               "advanced": false,
-              "help": "Nome do relator, como na coluna ``relator``. Casa com a lista de relatores do portal sem diferença de acento, de caixa e de espaços e vai à busca como a lista o escreve; nome fora da lista levanta ``ValueError`` com os mais parecidos, antes da busca, e o id levanta ``ValidationError``.",
+              "help": "Nome do relator, como na coluna ``relator``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao) na lista de relatores do portal, conferida antes da busca; vai à busca como a lista o escreve. O id levanta ``ValidationError``.",
               "type": "text",
               "default": ""
             },
@@ -702,7 +702,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -712,7 +712,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -809,7 +809,7 @@
               "label": "Numero do recurso",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número do recurso (a coluna ``processo``), com ou sem máscara.",
               "type": "text",
               "default": ""
             },
@@ -863,7 +863,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``\"acordao\"``, os acórdãos; ``\"monocratica\"``, as decisões monocráticas.",
               "type": "select",
               "options": [
                 "acordao",
@@ -876,7 +876,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -886,7 +886,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -896,7 +896,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -906,7 +906,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -988,7 +988,7 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": "De 1 a 40; acima, a API responde HTTP 400. ``None`` usa o padrão.",
+              "help": "Acima do máximo, a API responde HTTP 400. ``None`` usa o padrão.",
               "type": "text",
               "default": 10
             },
@@ -997,7 +997,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1007,7 +1007,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1017,7 +1017,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1027,7 +1027,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1087,7 +1087,7 @@
               "label": "Core",
               "required": false,
               "advanced": false,
-              "help": "``pje2g`` traz os acórdãos e ``pje2g_mono``, as decisões monocráticas; ``legado`` e ``turma_recursal_legado``, as bases antigas do Tribunal e da Turma Recursal, filtram só ``relator`` e ``orgao_julgador`` (e ``classe``, na Turma Recursal).",
+              "help": "``pje2g`` traz os acórdãos e ``pje2g_mono``, as decisões monocráticas; ``legado`` e ``turma_recursal_legado``, as bases antigas do Tribunal e da Turma Recursal. Filtros de cada core: ``relator``, ``orgao_julgador``, ``classe``, ``assunto`` e ``jurisdicao`` no ``pje2g`` e no ``pje2g_mono``; ``relator`` e ``orgao_julgador`` no ``legado``; ``relator``, ``orgao_julgador`` e ``classe`` no ``turma_recursal_legado``.",
               "type": "select",
               "options": [
                 "pje2g",
@@ -1102,7 +1102,7 @@
               "label": "Jurisdicao",
               "required": false,
               "advanced": false,
-              "help": "Só nos cores ``pje2g`` e ``pje2g_mono``.",
+              "help": null,
               "type": "text",
               "default": ""
             },
@@ -1170,7 +1170,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1180,7 +1180,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1290,7 +1290,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1300,7 +1300,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1422,7 +1422,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1432,7 +1432,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1442,7 +1442,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1452,7 +1452,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1549,7 +1549,7 @@
               "label": "Numero do recurso",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Número do recurso (a coluna ``processo``), com ou sem máscara.",
               "type": "text",
               "default": ""
             },
@@ -1603,7 +1603,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``\"acordao\"``, os acórdãos; ``\"monocratica\"``, as decisões monocráticas.",
               "type": "select",
               "options": [
                 "acordao",
@@ -1616,7 +1616,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1626,7 +1626,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1636,7 +1636,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1646,7 +1646,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1724,7 +1724,7 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": "De 1 a 10.000.",
+              "help": null,
               "type": "text",
               "default": 10
             },
@@ -1769,7 +1769,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1779,7 +1779,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1848,7 +1848,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``tribunal de justiça do estado do pará`` (sem valor, só ela) e ``turmas recursais dos juizados especiais``. Acento, caixa e espaços não importam; outro valor levanta ``ValidationError``.",
+              "help": "``tribunal de justiça do estado do pará`` (sem valor, só ela) ou ``turmas recursais dos juizados especiais``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -1902,7 +1902,7 @@
               "label": "Tipo",
               "required": false,
               "advanced": false,
-              "help": "``acórdão`` e ``decisão monocrática`` (sem valor, os dois), com a regra de ``origem``.",
+              "help": "``acórdão`` ou ``decisão monocrática`` (sem valor, os dois), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -1911,7 +1911,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1921,7 +1921,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1931,7 +1931,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -1941,7 +1941,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2051,7 +2051,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2061,7 +2061,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2112,7 +2112,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Código CNJ da classe, em texto, como na lista do formulário (``\"198\"`` é apelação cível).",
+              "help": "Código CNJ da classe, como na lista do formulário (``\"198\"`` é apelação cível).",
               "type": "text",
               "default": ""
             },
@@ -2166,7 +2166,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2176,7 +2176,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2270,7 +2270,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2280,7 +2280,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2331,7 +2331,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2341,7 +2341,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2351,7 +2351,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2361,7 +2361,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2558,7 +2558,7 @@
               "label": "Grau",
               "required": false,
               "advanced": false,
-              "help": "Sempre como texto; vazio busca os dois.",
+              "help": "Vazio busca os dois.",
               "type": "select",
               "options": [
                 "",
@@ -2636,7 +2636,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2646,7 +2646,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2760,7 +2760,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2770,7 +2770,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2857,7 +2857,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2867,7 +2867,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2877,7 +2877,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2887,7 +2887,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2987,7 +2987,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2997,7 +2997,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3007,7 +3007,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3017,7 +3017,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3081,7 +3081,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3091,7 +3091,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3101,7 +3101,7 @@
               "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3111,7 +3111,7 @@
               "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3263,7 +3263,7 @@
               "label": "Tipo de decisao",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``\"acordao\"``, os acórdãos; ``\"monocratica\"``, as decisões monocráticas.",
               "type": "select",
               "options": [
                 "acordao",
@@ -3276,7 +3276,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3286,7 +3286,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3336,7 +3336,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3346,7 +3346,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3443,7 +3443,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3453,7 +3453,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3531,7 +3531,7 @@
               "label": "Julgamento - fim",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3541,7 +3541,7 @@
               "label": "Julgamento - inicio",
               "required": false,
               "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD``, ``AAAA/MM/DD``, ``date`` ou ``datetime``.",
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -3690,7 +3690,7 @@
         "label": "Retomada",
         "required": false,
         "advanced": false,
-        "help": "Pasta da coleta retomável. Cada busca vai para ela com o cursor search_after da seguinte, cada alias na sua parte, e repetir a chamada com os mesmos parâmetros e a mesma pasta continua de onde parou: o alias concluído não é pedido de novo, e o incompleto segue do cursor da última busca gravada. O retorno e o resultado do ColetaParcialError trazem a pasta inteira. Detalhes em docs/api-conventions.qmd, \"Resumable collection\".",
+        "help": "Pasta da coleta retomável: repetida com os mesmos parâmetros e a mesma pasta, a chamada baixa só o que falta.",
         "type": "text",
         "default": ""
       }

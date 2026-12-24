@@ -1314,6 +1314,113 @@
       }
     },
     {
+      "sigla": "tjgo",
+      "nome": "TJGO",
+      "endpoints": {
+        "cjsg": {
+          "fields": [
+            {
+              "name": "pesquisa",
+              "label": "Termo de pesquisa",
+              "required": true,
+              "advanced": false,
+              "help": null,
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "id_area",
+              "label": "Id area",
+              "required": false,
+              "advanced": false,
+              "help": "``0`` todas, ``1`` cível, ``2`` criminal. Com ``id_instancia=151``, só ``0``, como no formulário.",
+              "type": "select",
+              "options": [
+                "0",
+                "1",
+                "2"
+              ],
+              "default": "0"
+            },
+            {
+              "name": "id_instancia",
+              "label": "Id instancia",
+              "required": false,
+              "advanced": false,
+              "help": "Opção do seletor \"Instância\": ``0`` todas, ``15`` Tribunal, ``151`` Turma de Uniformização e Turmas Recursais. O 1º grau não está no seletor.",
+              "type": "select",
+              "options": [
+                "0",
+                "15",
+                "151"
+              ],
+              "default": "0"
+            },
+            {
+              "name": "id_serventia_subtipo",
+              "label": "Id serventia subtipo",
+              "required": false,
+              "advanced": false,
+              "help": "Código do seletor \"Órgão\" (``14`` Câmaras Cíveis, ``20`` Câmaras Criminais, ``66`` Turmas Recursais); ``0``, todos. Só os que o formulário oferece para a instância e a área. O ``6`` (Turma Recursal Cível e Criminal), que o formulário oferece, voltou vazio com ``id_instancia`` ``0`` e ``151`` (23/12/2026).",
+              "type": "text",
+              "default": "0"
+            },
+            {
+              "name": "numero_processo",
+              "label": "Numero processo",
+              "required": false,
+              "advanced": false,
+              "help": "Número CNJ do processo.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "retomada",
+              "label": "Retomada",
+              "required": false,
+              "advanced": false,
+              "help": "Pasta da coleta retomável: repetida com os mesmos parâmetros e a mesma pasta, a chamada baixa só o que falta.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "tamanho_pagina",
+              "label": "Tamanho pagina",
+              "required": false,
+              "advanced": false,
+              "help": "Itens por página (``qtdeItensPagina``).",
+              "type": "text",
+              "default": 10
+            },
+            {
+              "name": "data_publicacao_fim",
+              "label": "Publicacao - fim",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_publicacao_inicio",
+              "label": "Publicacao - inicio",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            }
+          ]
+        }
+      },
+      "support": {
+        "status": "supported",
+        "reason": ""
+      }
+    },
+    {
       "sigla": "tjmg",
       "nome": "TJMG",
       "endpoints": {
@@ -1821,7 +1928,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Um assunto, com os acentos e os espaços como o portal os escreve; maiúsculas não contam. Vai como foi escrito: o catálogo do portal traz só os 250 primeiros assuntos em ordem alfabética, e o portal filtra também pelos que ficam fora dele (``indenização por dano moral``).",
               "type": "text",
               "default": ""
             },
@@ -1830,7 +1937,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Uma classe do catálogo de filtros do portal, como ``apelação cível``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -1839,7 +1946,7 @@
               "label": "Orgao julgador colegiado",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Um órgão julgador colegiado do catálogo de filtros do portal, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -1857,7 +1964,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Um relator do catálogo de filtros do portal, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -2604,7 +2711,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome como o portal o mostra, como ``PAULO LUCIANO MAIA MARQUES``.",
+              "help": "Nome como o portal o mostra, como ``PAULO LUCIANO MAIA MARQUES``. O portal compara com o ``magistrado`` do índice, que no 2º grau do SAJ quase nunca é o relator: lá, o nome do relator traz 0 decisões.",
               "type": "text",
               "default": ""
             },
@@ -2751,7 +2858,7 @@
               "label": "Tipo",
               "required": false,
               "advanced": false,
-              "help": "Tipos de documento, em maiúsculas e com acento: ``EMENTA`` (sem valor), ``ACÓRDÃO``, ``DECISÃO``, ``SENTENÇA`` e ``VOTO``. ``ACORDAO`` ou ``ementa`` devolvem zero resultados.",
+              "help": "Tipos de documento, em maiúsculas e com acento: ``EMENTA`` (sem valor), ``ACÓRDÃO``, ``DECISÃO``, ``SENTENÇA`` e ``VOTO``. ``ACORDAO`` ou ``ementa`` devolvem zero resultados. Os tipos que não são ``EMENTA`` trazem o documento inteiro, na coluna ``inteiro_teor``.",
               "type": "text",
               "default": ""
             },
@@ -2923,6 +3030,19 @@
               "help": "Código do portal, como na coluna ``cod_assunto_cnj``.",
               "type": "text",
               "default": ""
+            },
+            {
+              "name": "buscar_em",
+              "label": "Buscar em",
+              "required": false,
+              "advanced": false,
+              "help": "``inteiro_teor`` procura no texto completo, que inclui a ementa, mas o portal não acha assim as decisões do eproc: de 2020 em diante, faltam cada vez mais, e quase todas as de 2024 para cá (ver [Condutas dos sistemas](condutas-dos-sistemas.md)); ``None`` usa o padrão.",
+              "type": "select",
+              "options": [
+                "ementa",
+                "inteiro_teor"
+              ],
+              "default": "ementa"
             },
             {
               "name": "classe",
@@ -3154,6 +3274,15 @@
               "default": []
             },
             {
+              "name": "assunto_eproc",
+              "label": "Assunto eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc (``fonte=\"eproc\"``), o assunto principal, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao): um nome ou uma lista, que traz as decisões de qualquer um. O mesmo tema costuma ter vários nomes; os que existem, com as contagens, saem de ``listar_facetas_eproc()``.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "baixar_sg",
               "label": "Buscar em segundo grau",
               "required": false,
@@ -3175,6 +3304,15 @@
                 "multiple": true
               },
               "default": []
+            },
+            {
+              "name": "classe_eproc",
+              "label": "Classe eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc, a classe, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "comarca",
@@ -3199,7 +3337,7 @@
               "label": "Fonte",
               "required": false,
               "advanced": false,
-              "help": "Onde buscar: no eSAJ, no eproc ou nos dois, um depois do outro, sem tirar a decisão que estiver nos dois. Com ``\"eproc\"`` ou ``\"ambos\"``, o filtro que só o eSAJ entende (os ids de ``listar_*`` e ``ementa``) levanta ``ValidationError`` antes de qualquer pedido, e também a busca sem ``pesquisa``, número nem data de julgamento.",
+              "help": "Onde buscar: no eSAJ, no eproc ou nos dois, um depois do outro, sem tirar a decisão que estiver nos dois. Com ``\"eproc\"`` ou ``\"ambos\"``, o filtro que só o eSAJ entende (os ids de ``listar_*`` e ``ementa``) levanta ``ValidationError`` antes de qualquer pedido, e também a busca sem ``pesquisa``, número nem data de julgamento. Os filtros só do eproc (os ``*_eproc``) pedem ``fonte=\"eproc\"``.",
               "type": "select",
               "options": [
                 "esaj",
@@ -3241,11 +3379,29 @@
               "default": []
             },
             {
+              "name": "orgao_julgador_eproc",
+              "label": "Orgao julgador eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc, o órgão julgador (a coluna ``orgao_julgador``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "relator",
               "label": "Relator",
               "required": false,
               "advanced": false,
               "help": "A coluna ``id`` de ``listar_relatores()``; com lista, as decisões de qualquer um.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "relator_eproc",
+              "label": "Relator eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc, o magistrado que assina a decisão (a coluna ``relator``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
               "type": "text",
               "default": ""
             },
@@ -3314,6 +3470,24 @@
               "default": ""
             },
             {
+              "name": "assunto_eproc",
+              "label": "Assunto eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc (``fonte=\"eproc\"``), o assunto principal, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao): um nome ou uma lista, que traz as decisões de qualquer um. O mesmo tema costuma ter vários nomes; os que existem, com as contagens, saem de ``listar_facetas_eproc()``.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "classe_eproc",
+              "label": "Classe eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc, a classe, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "id_processo",
               "label": "Numero do processo (CNJ)",
               "required": false,
@@ -3323,11 +3497,42 @@
               "default": ""
             },
             {
+              "name": "relator_eproc",
+              "label": "Relator eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc, o magistrado que assina a decisão (a coluna ``relator``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "retomada",
               "label": "Retomada",
               "required": false,
               "advanced": false,
               "help": "Pasta da coleta retomável: repetida com os mesmos parâmetros e a mesma pasta, a chamada baixa só o que falta.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "tipo_decisao",
+              "label": "Tipo de decisao",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc, ``\"sentenca\"`` ou ``\"monocratica\"`` (as demais decisões do juiz); ``None``, as duas. Só com ``fonte=\"eproc\"``.",
+              "type": "select",
+              "options": [
+                "sentenca",
+                "monocratica"
+              ],
+              "default": "sentenca"
+            },
+            {
+              "name": "vara_eproc",
+              "label": "Vara eproc",
+              "required": false,
+              "advanced": false,
+              "help": "No eproc, a vara (a coluna ``vara``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
               "type": "text",
               "default": ""
             },

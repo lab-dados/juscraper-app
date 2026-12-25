@@ -684,7 +684,7 @@
               "label": "Tipo acordaos",
               "required": false,
               "advanced": false,
-              "help": "``False`` traz só as decisões monocráticas, que o portal não mistura aos acórdãos.",
+              "help": "``False`` traz só o que o portal rotula de ``DECISAO_MONOCRATICA`` em ``tipo_decisao``. O padrão traz os acórdãos, as decisões do SAJ, que têm esse rótulo mesmo sendo acórdãos, e, na busca sem termo, também as monocráticas do PJe.",
               "type": "checkbox",
               "default": true
             },
@@ -2425,6 +2425,15 @@
               "default": false
             },
             {
+              "name": "incluir_inteiro_teor",
+              "label": "Incluir inteiro teor",
+              "required": false,
+              "advanced": false,
+              "help": "Traz o texto inteiro de cada decisão na coluna ``inteiro_teor``, que vem no mesmo pedido das ementas completas.",
+              "type": "checkbox",
+              "default": false
+            },
+            {
               "name": "retomada",
               "label": "Retomada",
               "required": false,
@@ -2856,9 +2865,9 @@
             {
               "name": "tipo",
               "label": "Tipo",
-              "required": false,
+              "required": true,
               "advanced": false,
-              "help": "Tipos de documento, em maiúsculas e com acento: ``EMENTA`` (sem valor), ``ACÓRDÃO``, ``DECISÃO``, ``SENTENÇA`` e ``VOTO``. ``ACORDAO`` ou ``ementa`` devolvem zero resultados. Os tipos que não são ``EMENTA`` trazem o documento inteiro, na coluna ``inteiro_teor``.",
+              "help": "Tipos de documento, em maiúsculas e com acento: ``EMENTA``, ``ACÓRDÃO``, ``DECISÃO``, ``SENTENÇA`` e ``VOTO``; sem valor, ``[\"EMENTA\", \"ACÓRDÃO\"]``. ``ACORDAO`` ou ``ementa`` devolvem zero resultados. Os tipos que não são ``EMENTA`` trazem o documento inteiro, na coluna ``inteiro_teor``; só as ementas, ``[\"EMENTA\"]``.",
               "type": "text",
               "default": ""
             },
@@ -2920,6 +2929,15 @@
               "required": false,
               "advanced": false,
               "help": "Espécie de recurso como no formulário, como ``Apelação Cível``, que a coluna ``classe`` traz como ``AC - Apelação Cível``.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "diretorio",
+              "label": "Diretorio",
+              "required": false,
+              "advanced": false,
+              "help": null,
               "type": "text",
               "default": ""
             },
@@ -3193,6 +3211,15 @@
               "required": false,
               "advanced": false,
               "help": "Pasta da coleta retomável: repetida com os mesmos parâmetros e a mesma pasta, a chamada baixa só o que falta.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "tipo_documento",
+              "label": "Tipo documento",
+              "required": false,
+              "advanced": false,
+              "help": "Tipos de documento, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao): Acórdãos do Tribunal de Justiça, Decisões Monocráticas do Tribunal de Justiça, Despachos/Decisões da Vice-Presidência, Acórdãos das Turmas Recursais, Decisões Monocráticas das Turmas Recursais, Acórdãos das Turmas de Uniformização, Decisões Monocráticas das Turmas de Uniformização, Acórdãos do Conselho da Magistratura, Sentenças, Despachos/Decisões do Primeiro Grau, Termos de Audiência do Primeiro Grau. Sem valor, todos. As monocráticas, os despachos e os documentos do primeiro grau quase nunca têm ementa, e só aparecem com ``buscar_em=\"inteiro_teor\"``.",
               "type": "text",
               "default": ""
             },
@@ -3532,7 +3559,7 @@
               "label": "Vara eproc",
               "required": false,
               "advanced": false,
-              "help": "No eproc, a vara (a coluna ``vara``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
+              "help": "No eproc, a vara (a coluna ``orgao_julgador``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``assunto_eproc``.",
               "type": "text",
               "default": ""
             },

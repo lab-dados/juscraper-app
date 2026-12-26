@@ -104,7 +104,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``\"T\"``, segundo grau; ``\"R\"``, colégio recursal.",
+              "help": "Deprecado, sai na 0.9.0: ``\"T\"`` é ``turmas_recursais=False``, e ``\"R\"``, ``segundo_grau=False``.",
               "type": "select",
               "options": [
                 "T",
@@ -131,6 +131,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_decisao",
               "label": "Tipo de decisao",
               "required": false,
@@ -142,6 +151,15 @@
                 "monocratica"
               ],
               "default": "acordao"
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -298,7 +316,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``\"T\"``, segundo grau; ``\"R\"``, colégio recursal.",
+              "help": "Deprecado, sai na 0.9.0: ``\"T\"`` é ``turmas_recursais=False``, e ``\"R\"``, ``segundo_grau=False``.",
               "type": "select",
               "options": [
                 "T",
@@ -325,6 +343,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_decisao",
               "label": "Tipo de decisao",
               "required": false,
@@ -336,6 +363,15 @@
                 "monocratica"
               ],
               "default": "acordao"
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -492,7 +528,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``\"T\"``, segundo grau; ``\"R\"``, colégio recursal.",
+              "help": "Deprecado, sai na 0.9.0: ``\"T\"`` é ``turmas_recursais=False``, e ``\"R\"``, ``segundo_grau=False``.",
               "type": "select",
               "options": [
                 "T",
@@ -519,6 +555,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_decisao",
               "label": "Tipo de decisao",
               "required": false,
@@ -530,6 +575,15 @@
                 "monocratica"
               ],
               "default": "acordao"
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -666,7 +720,7 @@
               "label": "Segundo grau",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``False`` deixa de fora as Câmaras. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
               "type": "checkbox",
               "default": true
             },
@@ -675,9 +729,9 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Decisões por página. O padrão poupa pedidos ao portal; para uma amostra pequena, use um valor menor com ``paginas=1``. Acima de 500, a página pode passar de 20 MB.",
               "type": "text",
-              "default": 10
+              "default": 250
             },
             {
               "name": "tipo_acordaos",
@@ -689,11 +743,20 @@
               "default": true
             },
             {
+              "name": "tipo_decisoes_monocraticas",
+              "label": "Tipo decisoes monocraticas",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` traz só o que o portal rotula de ``ACORDAO``. Tira também as decisões do SAJ (Câmaras, publicadas de 2012 a junho de 2022), rotuladas de monocráticas mesmo sendo acórdãos, com ``AcordaosDoSajForaWarning`` quando o período as alcança. Com ``tipo_acordaos=False``, levanta ``ValidationError``. Na busca com termo, ``True`` não traz as monocráticas do PJe: para tê-las, ``tipo_acordaos=False``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "turmas_recursais",
               "label": "Turmas recursais",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "``False`` deixa de fora as Turmas Recursais. Com ``segundo_grau=False``, levanta ``ValidationError``.",
               "type": "checkbox",
               "default": true
             },
@@ -832,7 +895,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``\"T\"``, segundo grau; ``\"R\"``, colégio recursal.",
+              "help": "Deprecado, sai na 0.9.0: ``\"T\"`` é ``turmas_recursais=False``, e ``\"R\"``, ``segundo_grau=False``.",
               "type": "select",
               "options": [
                 "T",
@@ -859,6 +922,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_decisao",
               "label": "Tipo de decisao",
               "required": false,
@@ -870,6 +942,15 @@
                 "monocratica"
               ],
               "default": "acordao"
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -990,7 +1071,7 @@
               "advanced": false,
               "help": "Acima do máximo, a API responde HTTP 400. ``None`` usa o padrão.",
               "type": "text",
-              "default": 10
+              "default": 40
             },
             {
               "name": "data_julgamento_fim",
@@ -1163,7 +1244,7 @@
               "advanced": false,
               "help": null,
               "type": "text",
-              "default": 20
+              "default": 250
             },
             {
               "name": "data_julgamento_fim",
@@ -1283,7 +1364,7 @@
               "advanced": false,
               "help": null,
               "type": "text",
-              "default": 20
+              "default": 250
             },
             {
               "name": "data_julgamento_fim",
@@ -1388,9 +1469,9 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": "Itens por página (``qtdeItensPagina``).",
+              "help": "Itens por página (``qtdeItensPagina``), até 50, o máximo do formulário.",
               "type": "text",
-              "default": 10
+              "default": 50
             },
             {
               "name": "data_publicacao_fim",
@@ -1445,6 +1526,22 @@
               "default": ""
             },
             {
+              "name": "base",
+              "label": "Base",
+              "required": false,
+              "advanced": false,
+              "help": "Qual busca do portal: os acórdãos do 2º grau, as decisões monocráticas, as decisões da Vice-Presidência, as das turmas recursais (quase nada desde 2023) ou as das turmas recursais no PJe. Cada uma tem os seus filtros; o que ela não tem é recusado.",
+              "type": "select",
+              "options": [
+                "acordaos",
+                "monocraticas",
+                "vice_presidencia",
+                "turmas_recursais",
+                "turmas_recursais_pje"
+              ],
+              "default": "acordaos"
+            },
+            {
               "name": "classe",
               "label": "Classe (ID interno)",
               "required": false,
@@ -1452,6 +1549,29 @@
               "help": "Nome como no formulário e na coluna ``tipo_ato``, como ``Apelação Cível``.",
               "type": "text",
               "default": ""
+            },
+            {
+              "name": "comarca",
+              "label": "Comarca (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Só nas turmas recursais: nome como no formulário, como ``Uberlândia``.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "modo_busca",
+              "label": "Modo busca",
+              "required": false,
+              "advanced": false,
+              "help": "Fora dos acórdãos: ``todas`` as palavras, ``qualquer`` uma delas (não no PJe) ou a ``frase`` exata.",
+              "type": "select",
+              "options": [
+                "todas",
+                "qualquer",
+                "frase"
+              ],
+              "default": "todas"
             },
             {
               "name": "order_by",
@@ -1475,7 +1595,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome como no formulário, como ``1ª CÂMARA CÍVEL``; a lista traz os de qualquer um.",
+              "help": "Nome como no formulário, como ``1ª CÂMARA CÍVEL``; a lista traz os de qualquer um. Nas turmas recursais, um só, da ``comarca`` informada; as outras bases não o têm.",
               "type": "text",
               "default": ""
             },
@@ -1497,7 +1617,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome como no formulário ou na coluna ``relator``, com ou sem ``Des.(a)``, como ``Newton Teixeira Carvalho``; sem ``(JD Convocado)``, traz também a opção com ele.",
+              "help": "Nome como no formulário ou na coluna ``relator``, com ou sem ``Des.(a)``, como ``Newton Teixeira Carvalho``; sem ``(JD Convocado)``, traz também a opção com ele. Fora dos acórdãos, um só, e o nome com mais de uma opção é recusado.",
               "type": "text",
               "default": ""
             },
@@ -1515,14 +1635,14 @@
               "label": "Tamanho pagina",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Decisões por página. O padrão, o máximo do portal, poupa pedidos e captchas; para uma amostra pequena, use ``10`` com ``paginas=1``.",
               "type": "select",
               "options": [
                 10,
                 20,
                 50
               ],
-              "default": 10
+              "default": 50
             },
             {
               "name": "data_julgamento_fim",
@@ -1572,6 +1692,123 @@
               "help": "Divide por data a busca que passa do teto do portal e junta as partes, sem repetir linha; ``False`` mantém a busca inteira, e o teto vale.",
               "type": "checkbox",
               "default": true
+            }
+          ]
+        },
+        "cjpg": {
+          "fields": [
+            {
+              "name": "pesquisa",
+              "label": "Termo de pesquisa",
+              "required": true,
+              "advanced": false,
+              "help": null,
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "comarca",
+              "label": "Comarca (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Nome como no formulário, como ``Uberlândia``.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "modo_busca",
+              "label": "Modo busca",
+              "required": false,
+              "advanced": false,
+              "help": "``todas`` as palavras, ``qualquer`` uma delas ou a ``frase`` exata.",
+              "type": "select",
+              "options": [
+                "todas",
+                "qualquer",
+                "frase"
+              ],
+              "default": "todas"
+            },
+            {
+              "name": "orgao_julgador",
+              "label": "Orgao julgador (ID interno)",
+              "required": false,
+              "advanced": false,
+              "help": "Nome da vara como no formulário, depois de escolhida a ``comarca``, que ele exige.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "relator",
+              "label": "Relator",
+              "required": false,
+              "advanced": false,
+              "help": "Nome do juiz como no formulário ou na coluna ``relator``.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "retomada",
+              "label": "Retomada",
+              "required": false,
+              "advanced": false,
+              "help": "Pasta da coleta retomável: repetida com os mesmos parâmetros e a mesma pasta, a chamada baixa só o que falta.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "tamanho_pagina",
+              "label": "Tamanho pagina",
+              "required": false,
+              "advanced": false,
+              "help": "Sentenças por página. O padrão, o máximo do portal, poupa pedidos e captchas; para uma amostra pequena, use ``10`` com ``paginas=1``.",
+              "type": "select",
+              "options": [
+                10,
+                20,
+                50
+              ],
+              "default": 50
+            },
+            {
+              "name": "data_julgamento_fim",
+              "label": "Julgamento - fim",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_julgamento_inicio",
+              "label": "Julgamento - inicio",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_publicacao_fim",
+              "label": "Publicacao - fim",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_publicacao_inicio",
+              "label": "Publicacao - inicio",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
             }
           ]
         }
@@ -1679,7 +1916,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``\"T\"``, segundo grau; ``\"R\"``, colégio recursal.",
+              "help": "Deprecado, sai na 0.9.0: ``\"T\"`` é ``turmas_recursais=False``, e ``\"R\"``, ``segundo_grau=False``.",
               "type": "select",
               "options": [
                 "T",
@@ -1706,6 +1943,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_decisao",
               "label": "Tipo de decisao",
               "required": false,
@@ -1717,6 +1963,15 @@
                 "monocratica"
               ],
               "default": "acordao"
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -1955,7 +2210,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``tribunal de justiça do estado do pará`` (sem valor, só ela) ou ``turmas recursais dos juizados especiais``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
+              "help": "Deprecado, sai na 0.9.0: ``tribunal de justiça do estado do pará`` é ``turmas_recursais=False``, e ``turmas recursais dos juizados especiais``, ``segundo_grau=False``.",
               "type": "text",
               "default": ""
             },
@@ -1976,6 +2231,15 @@
               "help": "Pasta da coleta retomável: repetida com os mesmos parâmetros e a mesma pasta, a chamada baixa só o que falta.",
               "type": "text",
               "default": ""
+            },
+            {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "sort_by",
@@ -2012,6 +2276,15 @@
               "help": "``acórdão`` ou ``decisão monocrática`` (sem valor, os dois), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -2416,6 +2689,19 @@
               "default": ""
             },
             {
+              "name": "buscar_em",
+              "label": "Buscar em",
+              "required": false,
+              "advanced": false,
+              "help": "``inteiro_teor`` procura no texto da decisão e na ementa, e é o que acha as monocráticas sem ementa; ``None`` usa o padrão.",
+              "type": "select",
+              "options": [
+                "ementa",
+                "inteiro_teor"
+              ],
+              "default": "ementa"
+            },
+            {
               "name": "incluir_corte_idh",
               "label": "Incluir corte idh",
               "required": false,
@@ -2510,7 +2796,7 @@
               "label": "Competencia",
               "required": false,
               "advanced": false,
-              "help": "``1`` cível, ``2`` criminal, ``3`` fazendária (só na Turma Recursal). Sem valor, a primeira do formulário da origem (``2`` no Alçada Criminal); o Conselho da Magistratura não tem competência.",
+              "help": "``1`` cível, ``2`` criminal, ``3`` fazendária (só na Turma Recursal, e a busca deixa a 2ª instância de fora, com aviso). Sem valor, a primeira do formulário da origem (``2`` no Alçada Criminal); o Conselho da Magistratura não tem competência.",
               "type": "select",
               "options": [
                 "1",
@@ -2542,7 +2828,7 @@
               "label": "Origem",
               "required": false,
               "advanced": false,
-              "help": "``1`` 2ª instância, ``2`` Tribunal de Alçada Cível, ``3`` Tribunal de Alçada Criminal, ``4`` Turma Recursal, ``5`` Conselho da Magistratura.",
+              "help": "Uma origem só do formulário, no lugar de ``segundo_grau`` e ``turmas_recursais``: ``1`` 2ª instância, ``2`` Tribunal de Alçada Cível, ``3`` Tribunal de Alçada Criminal, ``4`` Turma Recursal, ``5`` Conselho da Magistratura.",
               "type": "select",
               "options": [
                 "1",
@@ -2563,11 +2849,20 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_acordao",
               "label": "Tipo acordao",
               "required": false,
               "advanced": false,
-              "help": "Inclui os acórdãos.",
+              "help": "Inclui os acórdãos. ``False`` com ``tipo_monocratica=False`` levanta ``ValidationError``.",
               "type": "checkbox",
               "default": true
             },
@@ -2576,7 +2871,16 @@
               "label": "Tipo monocratica",
               "required": false,
               "advanced": false,
-              "help": "Inclui as decisões monocráticas.",
+              "help": "Inclui as decisões monocráticas. ``False`` com ``tipo_acordao=False`` levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
               "type": "checkbox",
               "default": true
             },
@@ -2955,7 +3259,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Códigos do órgão, como ``[\"PRIMEIRA_TURMA_CIVEL\"]``.",
+              "help": "Nome como no formulário (``\"Primeira Turma Cível\"``) ou código (``\"PRIMEIRA_TURMA_CIVEL\"``).",
               "type": "text",
               "default": ""
             },
@@ -3314,9 +3618,9 @@
               "label": "Buscar em segundo grau",
               "required": false,
               "advanced": false,
-              "help": "``True`` busca no segundo grau; ``False``, no colégio recursal.",
+              "help": "Deprecado, sai na 0.9.0: ``True`` é ``turmas_recursais=False``, e ``False``, ``segundo_grau=False``.",
               "type": "checkbox",
-              "default": true
+              "default": false
             },
             {
               "name": "classe",
@@ -3442,6 +3746,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_decisao",
               "label": "Tipo de decisao",
               "required": false,
@@ -3453,6 +3766,15 @@
                 "monocratica"
               ],
               "default": "acordao"
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -3648,6 +3970,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "soementa",
               "label": "Soementa",
               "required": false,
@@ -3661,7 +3992,7 @@
               "label": "Tipo documento",
               "required": false,
               "advanced": false,
-              "help": "``decisoes`` são as monocráticas.",
+              "help": "``decisoes`` são as monocráticas; ``sentencas``, as poucas que o portal guarda nas turmas recursais.",
               "type": "select",
               "options": [
                 "acordaos",
@@ -3669,6 +4000,15 @@
                 "sentencas"
               ],
               "default": "acordaos"
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -3749,14 +4089,13 @@
               "label": "Tipo documento",
               "required": false,
               "advanced": false,
-              "help": "``decisoes`` são as monocráticas.",
+              "help": "``decisoes`` são as decisões do juiz fora da sentença, como as liminares.",
               "type": "select",
               "options": [
-                "acordaos",
-                "decisoes",
-                "sentencas"
+                "sentencas",
+                "decisoes"
               ],
-              "default": "acordaos"
+              "default": "sentencas"
             },
             {
               "name": "data_julgamento_fim",

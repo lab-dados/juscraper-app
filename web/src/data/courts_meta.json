@@ -662,7 +662,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Ids de classe, como na coluna ``classe_id``.",
+              "help": "Id da classe, como na coluna ``classe_id``, ou nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como na coluna ``classe``; uma ou várias, conferidas na lista do portal antes da busca. ``Apelação`` leva a cível (198) e a criminal (417), que têm o mesmo nome.",
               "type": "text",
               "default": ""
             },
@@ -693,7 +693,7 @@
               "label": "Orgaos",
               "required": false,
               "advanced": false,
-              "help": "Ids de órgão julgador, como na coluna ``orgao_julgador_id``.",
+              "help": "Id do órgão julgador, como na coluna ``orgao_julgador_id``, ou nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como na coluna ``orgao_julgador``; um ou vários, conferidos na lista do portal antes da busca. O nome que o portal repete no 2º grau e nas turmas recursais leva os dois.",
               "type": "text",
               "default": ""
             },
@@ -720,7 +720,7 @@
               "label": "Segundo grau",
               "required": false,
               "advanced": false,
-              "help": "``False`` deixa de fora as Câmaras. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
               "type": "checkbox",
               "default": true
             },
@@ -738,7 +738,7 @@
               "label": "Tipo acordaos",
               "required": false,
               "advanced": false,
-              "help": "``False`` traz só o que o portal rotula de ``DECISAO_MONOCRATICA`` em ``tipo_decisao``. O padrão traz os acórdãos, as decisões do SAJ, que têm esse rótulo mesmo sendo acórdãos, e, na busca sem termo, também as monocráticas do PJe.",
+              "help": "``False`` traz só o que o portal rotula de ``DECISAO_MONOCRATICA`` em ``tipo_decisao_portal``. O padrão traz os acórdãos, as decisões do SAJ, que têm esse rótulo mesmo sendo acórdãos, e, na busca sem termo, também as monocráticas do PJe.",
               "type": "checkbox",
               "default": true
             },
@@ -756,7 +756,7 @@
               "label": "Turmas recursais",
               "required": false,
               "advanced": false,
-              "help": "``False`` deixa de fora as Turmas Recursais. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
               "type": "checkbox",
               "default": true
             },
@@ -1141,7 +1141,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome de um assunto, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada.",
               "type": "text",
               "default": ""
             },
@@ -1159,7 +1159,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome, como na coluna ``classe``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada. No core ``turma_recursal_legado`` do ``cjsg``, o portal não publica a lista: a classe vai como foi escrita.",
               "type": "text",
               "default": ""
             },
@@ -1168,7 +1168,7 @@
               "label": "Core",
               "required": false,
               "advanced": false,
-              "help": "``pje2g`` traz os acórdãos e ``pje2g_mono``, as decisões monocráticas; ``legado`` e ``turma_recursal_legado``, as bases antigas do Tribunal e da Turma Recursal. Filtros de cada core: ``relator``, ``orgao_julgador``, ``classe``, ``assunto`` e ``jurisdicao`` no ``pje2g`` e no ``pje2g_mono``; ``relator`` e ``orgao_julgador`` no ``legado``; ``relator``, ``orgao_julgador`` e ``classe`` no ``turma_recursal_legado``.",
+              "help": "``pje2g`` traz os acórdãos e ``pje2g_mono``, as decisões monocráticas; ``legado`` e ``turma_recursal_legado``, as bases antigas do Tribunal e da Turma Recursal. A data é ``data_juntada_*`` nos dois primeiros e ``data_julgamento_*`` nos legados. Outros filtros de cada core: ``relator``, ``orgao_julgador``, ``classe`` e ``assunto`` no ``pje2g`` e no ``pje2g_mono``; ``relator`` e ``orgao_julgador`` no ``legado``; ``relator``, ``orgao_julgador`` e ``classe`` no ``turma_recursal_legado``.",
               "type": "select",
               "options": [
                 "pje2g",
@@ -1183,9 +1183,13 @@
               "label": "Jurisdicao",
               "required": false,
               "advanced": false,
-              "help": null,
-              "type": "text",
-              "default": ""
+              "help": "Deprecado, sai na 0.9.0: ``Tribunal de Justiça`` é ``turmas_recursais=False``, e ``Turma Recursal``, ``segundo_grau=False``.",
+              "type": "select",
+              "options": [
+                "Tribunal de Justiça",
+                "Turma Recursal"
+              ],
+              "default": "Tribunal de Justiça"
             },
             {
               "name": "ordenacao",
@@ -1215,7 +1219,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome, como na coluna ``orgao_julgador``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada.",
               "type": "text",
               "default": ""
             },
@@ -1224,7 +1228,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome exato, em maiúsculas, como na coluna ``relator``.",
+              "help": "Nome, como na coluna ``relator``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada.",
               "type": "text",
               "default": ""
             },
@@ -1238,6 +1242,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tamanho_pagina",
               "label": "Tamanho pagina",
               "required": false,
@@ -1245,6 +1258,15 @@
               "help": null,
               "type": "text",
               "default": 250
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -1259,6 +1281,26 @@
             {
               "name": "data_julgamento_inicio",
               "label": "Julgamento - inicio",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_juntada_fim",
+              "label": "Data juntada fim",
+              "required": false,
+              "advanced": false,
+              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
+              "type": "date",
+              "format": "DD/MM/AAAA",
+              "default": ""
+            },
+            {
+              "name": "data_juntada_inicio",
+              "label": "Data juntada inicio",
               "required": false,
               "advanced": false,
               "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
@@ -1284,7 +1326,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome de um assunto, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada.",
               "type": "text",
               "default": ""
             },
@@ -1302,7 +1344,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome, como na coluna ``classe``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada. No core ``turma_recursal_legado`` do ``cjsg``, o portal não publica a lista: a classe vai como foi escrita.",
               "type": "text",
               "default": ""
             },
@@ -1311,7 +1353,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Com acento, como na coluna ``comarca``: ``Vitória``.",
+              "help": "Como na coluna ``comarca`` (``Vitória``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -1335,7 +1377,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Use o ID interno do tribunal (ex.: copiado da busca avancada do site).",
+              "help": "Nome, como na coluna ``orgao_julgador``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada.",
               "type": "text",
               "default": ""
             },
@@ -1344,7 +1386,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome exato, em maiúsculas, como na coluna ``relator``.",
+              "help": "Nome, como na coluna ``relator``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz até 100 nomes, os de mais decisões; quando ela chega a 100, o nome fora dela vai como veio, com aviso se a busca não trouxer nada.",
               "type": "text",
               "default": ""
             },
@@ -1367,8 +1409,8 @@
               "default": 250
             },
             {
-              "name": "data_julgamento_fim",
-              "label": "Julgamento - fim",
+              "name": "data_juntada_fim",
+              "label": "Data juntada fim",
               "required": false,
               "advanced": false,
               "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
@@ -1377,8 +1419,8 @@
               "default": ""
             },
             {
-              "name": "data_julgamento_inicio",
-              "label": "Julgamento - inicio",
+              "name": "data_juntada_inicio",
+              "label": "Data juntada inicio",
               "required": false,
               "advanced": false,
               "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
@@ -1414,7 +1456,7 @@
               "label": "Id area",
               "required": false,
               "advanced": false,
-              "help": "``0`` todas, ``1`` cível, ``2`` criminal. Com ``id_instancia=151``, só ``0``, como no formulário.",
+              "help": "``0`` todas, ``1`` cível, ``2`` criminal. Com ``segundo_grau=False``, só ``0``, como no formulário.",
               "type": "select",
               "options": [
                 "0",
@@ -1428,7 +1470,7 @@
               "label": "Id instancia",
               "required": false,
               "advanced": false,
-              "help": "Opção do seletor \"Instância\": ``0`` todas, ``15`` Tribunal, ``151`` Turma de Uniformização e Turmas Recursais. O 1º grau não está no seletor.",
+              "help": "Deprecado, sai na 0.9.0: ``15`` é ``turmas_recursais=False``, ``151``, ``segundo_grau=False``, e ``0``, o padrão.",
               "type": "select",
               "options": [
                 "0",
@@ -1442,7 +1484,7 @@
               "label": "Id serventia subtipo",
               "required": false,
               "advanced": false,
-              "help": "Código do seletor \"Órgão\" (``14`` Câmaras Cíveis, ``20`` Câmaras Criminais, ``66`` Turmas Recursais); ``0``, todos. Só os que o formulário oferece para a instância e a área. O ``6`` (Turma Recursal Cível e Criminal), que o formulário oferece, voltou vazio com ``id_instancia`` ``0`` e ``151`` (23/12/2026).",
+              "help": "Código do seletor \"Órgão\" (``14`` Câmaras Cíveis, ``20`` Câmaras Criminais, ``66`` Turmas Recursais); ``0``, todos. Só os que o formulário oferece para a instância e a área. O ``6`` (Turma Recursal Cível e Criminal), que o formulário oferece, voltou vazio (23/12/2026).",
               "type": "text",
               "default": "0"
             },
@@ -1465,6 +1507,15 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tamanho_pagina",
               "label": "Tamanho pagina",
               "required": false,
@@ -1472,6 +1523,15 @@
               "help": "Itens por página (``qtdeItensPagina``), até 50, o máximo do formulário.",
               "type": "text",
               "default": 50
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_publicacao_fim",
@@ -1521,7 +1581,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Caminho como no formulário, como ``CIVIL > Responsabilidade Civil > Indenização por Dano Moral``, ou só o último nível, se ele não se repete.",
+              "help": "Caminho, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``CIVIL > Responsabilidade Civil > Indenização por Dano Moral``, ou só o último nível, se ele não se repete.",
               "type": "text",
               "default": ""
             },
@@ -1546,7 +1606,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome como no formulário e na coluna ``tipo_ato``, como ``Apelação Cível``.",
+              "help": "Nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como na coluna ``tipo_ato`` (``Apelação Cível``).",
               "type": "text",
               "default": ""
             },
@@ -1555,7 +1615,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Só nas turmas recursais: nome como no formulário, como ``Uberlândia``.",
+              "help": "Só nas turmas recursais: nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``Uberlândia``.",
               "type": "text",
               "default": ""
             },
@@ -1595,7 +1655,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome como no formulário, como ``1ª CÂMARA CÍVEL``; a lista traz os de qualquer um. Nas turmas recursais, um só, da ``comarca`` informada; as outras bases não o têm.",
+              "help": "Nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``1ª CÂMARA CÍVEL``; a lista traz os de qualquer um. Nas turmas recursais, um só, da ``comarca`` informada; as outras bases não o têm.",
               "type": "text",
               "default": ""
             },
@@ -1617,7 +1677,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome como no formulário ou na coluna ``relator``, com ou sem ``Des.(a)``, como ``Newton Teixeira Carvalho``; sem ``(JD Convocado)``, traz também a opção com ele. Fora dos acórdãos, um só, e o nome com mais de uma opção é recusado.",
+              "help": "Nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), ou como na coluna ``relator``, com ou sem ``Des.(a)``, como ``Newton Teixeira Carvalho``; sem ``(JD Convocado)``, traz também a opção com ele. Fora dos acórdãos, um só, e o nome com mais de uma opção é recusado.",
               "type": "text",
               "default": ""
             },
@@ -1711,7 +1771,7 @@
               "label": "Comarca (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome como no formulário, como ``Uberlândia``.",
+              "help": "Nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``Uberlândia``.",
               "type": "text",
               "default": ""
             },
@@ -1734,7 +1794,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome da vara como no formulário, depois de escolhida a ``comarca``, que ele exige.",
+              "help": "Nome da vara, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), depois de escolhida a ``comarca``, que o formulário exige.",
               "type": "text",
               "default": ""
             },
@@ -1743,7 +1803,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome do juiz como no formulário ou na coluna ``relator``.",
+              "help": "Nome do juiz, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), ou como na coluna ``relator``.",
               "type": "text",
               "default": ""
             },
@@ -1769,26 +1829,6 @@
                 50
               ],
               "default": 50
-            },
-            {
-              "name": "data_julgamento_fim",
-              "label": "Julgamento - fim",
-              "required": false,
-              "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
-              "type": "date",
-              "format": "DD/MM/AAAA",
-              "default": ""
-            },
-            {
-              "name": "data_julgamento_inicio",
-              "label": "Julgamento - inicio",
-              "required": false,
-              "advanced": false,
-              "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
-              "type": "date",
-              "format": "DD/MM/AAAA",
-              "default": ""
             },
             {
               "name": "data_publicacao_fim",
@@ -2050,7 +2090,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome exato, como na coluna ``classe`` (``Apelação`` e ``Apelação Cível`` são classes distintas); nome que não existe devolve zero resultados. A lista soma as classes e ignora, sem aviso, a que não existe. Classe com vírgula no nome vai dentro de uma lista.",
+              "help": "Nome exato, como na coluna ``classe`` (``Apelação`` e ``Apelação Cível`` são classes distintas), [sem conferência do nome](api-conventions.md#filtros-sem-conferencia-do-nome): o que não existe devolve zero resultados. A lista soma as classes e ignora, sem aviso, a que não existe. Classe com vírgula no nome vai dentro de uma lista.",
               "type": "list",
               "default": []
             },
@@ -2059,7 +2099,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome exato, como na coluna ``orgao_julgador`` (``PRIMEIRA CÂMARA DE DIREITO PRIVADO``), normalizado como ``relator``. Sem vírgula.",
+              "help": "Nome exato, como na coluna ``orgao_julgador`` (``PRIMEIRA CÂMARA DE DIREITO PRIVADO``), [sem conferência do nome](api-conventions.md#filtros-sem-conferencia-do-nome); normalizado como ``relator``. Sem vírgula.",
               "type": "text",
               "default": ""
             },
@@ -2068,7 +2108,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome exato; acento, caixa e espaços repetidos não importam. Sem vírgula, que a API lê como separador.",
+              "help": "Nome exato, [sem conferência do nome](api-conventions.md#filtros-sem-conferencia-do-nome); acento, caixa e espaços repetidos não importam. Sem vírgula, que a API lê como separador.",
               "type": "text",
               "default": ""
             },
@@ -2183,7 +2223,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Um assunto, com os acentos e os espaços como o portal os escreve; maiúsculas não contam. Vai como foi escrito: o catálogo do portal traz só os 250 primeiros assuntos em ordem alfabética, e o portal filtra também pelos que ficam fora dele (``indenização por dano moral``).",
+              "help": "Um assunto, com os acentos e os espaços como o portal os escreve; maiúsculas não contam. Vai como foi escrito, [sem conferência do nome](api-conventions.md#filtros-sem-conferencia-do-nome): o catálogo do portal traz só os 250 primeiros assuntos em ordem alfabética, e o portal filtra também pelos que ficam fora dele (``indenização por dano moral``).",
               "type": "text",
               "default": ""
             },
@@ -2363,8 +2403,8 @@
               "label": "Decisoes",
               "required": false,
               "advanced": false,
-              "help": "Só as decisões monocráticas, sem os acórdãos (o seletor ``Decisões Monocráticas`` do portal).",
-              "type": "checkbox",
+              "help": "``True`` traz só as decisões monocráticas, sem os acórdãos (o seletor ``Decisões Monocráticas`` do portal); ``\"todas\"``, os dois tipos, uma busca para cada, primeiro a dos acórdãos, e ``paginas`` vale para cada uma.",
+              "type": "text",
               "default": false
             },
             {
@@ -2372,7 +2412,7 @@
               "label": "Id classe",
               "required": false,
               "advanced": false,
-              "help": "ID interno da classe judicial no PJe.",
+              "help": "Id interno da classe no PJe, o campo ``id_classe_judicial`` de https://pje-jurisprudencia.tjpb.jus.br/api/pje/classes/list. Não é o código do CNJ, que a lista traz entre parênteses: a Apelação Cível (198) é ``50``. O nome levanta erro, e o id fora da lista, aviso.",
               "type": "text",
               "default": ""
             },
@@ -2381,7 +2421,7 @@
               "label": "Id orgao julgador",
               "required": false,
               "advanced": false,
-              "help": "ID interno do órgão julgador no PJe.",
+              "help": "Id interno do órgão julgador no PJe, o campo ``id_orgao_julgador_colegiado`` de https://pje-jurisprudencia.tjpb.jus.br/api/pje/orgaosJulgadores/list. O nome levanta erro, e o id fora da lista, aviso.",
               "type": "text",
               "default": ""
             },
@@ -2404,7 +2444,7 @@
               "label": "Id relator",
               "required": false,
               "advanced": false,
-              "help": "ID interno do relator no PJe.",
+              "help": "Id interno do relator no PJe, o campo ``id_relator`` de https://pje-jurisprudencia.tjpb.jus.br/api/pje/relatores/list. O nome levanta erro, e o id fora da lista, aviso.",
               "type": "text",
               "default": ""
             },
@@ -2514,7 +2554,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome inteiro, como na lista do formulário.",
+              "help": "Nome inteiro, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -2598,7 +2638,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome exato, como na lista do formulário.",
+              "help": "Nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao) do formulário.",
               "type": "text",
               "default": ""
             },
@@ -2607,7 +2647,7 @@
               "label": "Orgao",
               "required": false,
               "advanced": false,
-              "help": "Órgão julgador, com o nome exato da lista do formulário.",
+              "help": "Órgão julgador, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao) do formulário.",
               "type": "text",
               "default": ""
             },
@@ -2616,7 +2656,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome exato, como na lista do formulário.",
+              "help": "Nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao) do formulário.",
               "type": "text",
               "default": ""
             },
@@ -2646,8 +2686,8 @@
               "default": ""
             },
             {
-              "name": "data_julgamento_fim",
-              "label": "Julgamento - fim",
+              "name": "data_publicacao_fim",
+              "label": "Publicacao - fim",
               "required": false,
               "advanced": false,
               "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
@@ -2656,8 +2696,8 @@
               "default": ""
             },
             {
-              "name": "data_julgamento_inicio",
-              "label": "Julgamento - inicio",
+              "name": "data_publicacao_inicio",
+              "label": "Publicacao - inicio",
               "required": false,
               "advanced": false,
               "help": "Dia inclusive. Aceita ``DD/MM/AAAA``, ``DD-MM-AAAA``, ``AAAA-MM-DD`` ou ``AAAA/MM/DD``.",
@@ -2796,7 +2836,7 @@
               "label": "Competencia",
               "required": false,
               "advanced": false,
-              "help": "``1`` cível, ``2`` criminal, ``3`` fazendária (só na Turma Recursal, e a busca deixa a 2ª instância de fora, com aviso). Sem valor, a primeira do formulário da origem (``2`` no Alçada Criminal); o Conselho da Magistratura não tem competência.",
+              "help": "``1`` cível, ``2`` criminal, ``3`` fazendária (só na Turma Recursal, e a busca deixa a 2ª instância de fora, com aviso). Sem valor, todas as da origem, uma busca para cada; o Conselho da Magistratura não tem competência.",
               "type": "select",
               "options": [
                 "1",
@@ -2810,7 +2850,7 @@
               "label": "Magistrado codigo",
               "required": false,
               "advanced": false,
-              "help": "IDs internos do magistrado no formulário, separados por ``;``; com vírgula, levanta ``ValidationError``.",
+              "help": "Códigos do magistrado, separados por ``;``: o ``value`` da opção no combo ``cmbMagistrado`` do [formulário](https://www3.tjrj.jus.br/ejuris/ConsultarJurisprudencia.aspx). O nome e a vírgula levantam ``ValidationError``; o código que não existe dá zero decisões, com aviso quando a busca inteira vem vazia.",
               "type": "text",
               "default": ""
             },
@@ -2819,7 +2859,7 @@
               "label": "Orgao codigo",
               "required": false,
               "advanced": false,
-              "help": "IDs internos do órgão julgador, separados por ``;``, como ``magistrado_codigo``.",
+              "help": "Códigos do órgão julgador, separados por ``;``, como ``magistrado_codigo``: o ``value`` da opção no combo ``cmbOrgaoJulgador``, que muda com a origem e a competência escolhidas no formulário (as câmaras criminais só aparecem na criminal).",
               "type": "text",
               "default": ""
             },
@@ -2889,7 +2929,7 @@
               "label": "Ano fim",
               "required": false,
               "advanced": false,
-              "help": "Ano de julgamento; sem valor, o mais recente da origem.",
+              "help": "Último ano de julgamento. Sem valor, o mais recente da origem (o corrente, ou 1998 nos Tribunais de Alçada).",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2899,7 +2939,7 @@
               "label": "Ano inicio",
               "required": false,
               "advanced": false,
-              "help": "Ano de julgamento, o único filtro de data do portal. Sem valor, o mais recente que o formulário da origem oferece (o corrente, ou 1998 nos Tribunais de Alçada, que vão de 1975 a 1998); só com ``ano_fim``, o mais antigo da origem.",
+              "help": "Primeiro ano de julgamento, o único filtro de data do portal. Sem valor, o mais antigo que o formulário da origem oferece (1975): sem ``ano_inicio`` nem ``ano_fim``, a busca é em todos os anos.",
               "type": "date",
               "format": "DD/MM/AAAA",
               "default": ""
@@ -2945,7 +2985,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome como o portal o mostra, como ``APELAÇÃO CÍVEL``.",
+              "help": "Nome, como ``APELAÇÃO CÍVEL``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal não tem todos os nomes do SAJ: o que está fora dela vai como veio, com aviso se a busca não trouxer nada, e o escrito de outro jeito vai junto do que está nela.",
               "type": "text",
               "default": ""
             },
@@ -2954,7 +2994,7 @@
               "label": "Colegiado",
               "required": false,
               "advanced": false,
-              "help": "Nome como o portal o mostra, como ``Primeira Câmara Cível``.",
+              "help": "Nome, como ``Primeira Câmara Cível``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal não tem todos os nomes do SAJ: o que está fora dela vai como veio, com aviso se a busca não trouxer nada, e o escrito de outro jeito vai junto do que está nela.",
               "type": "text",
               "default": ""
             },
@@ -2992,7 +3032,7 @@
               "label": "Jurisdicoes",
               "required": false,
               "advanced": false,
-              "help": "``TJ`` (órgãos do Tribunal) ou ``TR`` (Turmas Recursais e de Uniformização), só do 2º grau. Vazio busca todas.",
+              "help": "``TJ`` (órgãos do Tribunal) ou ``TR`` (Turmas Recursais e de Uniformização), só do 2º grau e só do PJe: ``TJ`` deixa de fora as decisões do Tribunal no SAJ, que o portal não marca. Vazio busca todas; para separar as duas sem perder o SAJ, use a coluna ``instancia``.",
               "type": "select",
               "options": [
                 "",
@@ -3015,7 +3055,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome como o portal o mostra, como ``Gabinete 2 da 3ª Turma Recursal``.",
+              "help": "Nome, como ``Gabinete 2 da 3ª Turma Recursal``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal não tem todos os nomes do SAJ: o que está fora dela vai como veio, com aviso se a busca não trouxer nada, e o escrito de outro jeito vai junto do que está nela.",
               "type": "text",
               "default": ""
             },
@@ -3024,7 +3064,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome como o portal o mostra, como ``PAULO LUCIANO MAIA MARQUES``. O portal compara com o ``magistrado`` do índice, que no 2º grau do SAJ quase nunca é o relator: lá, o nome do relator traz 0 decisões.",
+              "help": "Nome, como ``PAULO LUCIANO MAIA MARQUES``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal não tem todos os nomes do SAJ: o que está fora dela vai como veio, com aviso se a busca não trouxer nada, e o escrito de outro jeito vai junto do que está nela. O portal compara com o ``magistrado`` do índice, que no 2º grau do SAJ quase nunca é o relator: lá, o nome do relator traz 0 decisões.",
               "type": "text",
               "default": ""
             },
@@ -3099,7 +3139,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome inteiro e com acento, como na coluna ``classe``, como ``APELAÇÃO CÍVEL``; caixa não importa.",
+              "help": "Nome inteiro, como na coluna ``classe``, como ``APELAÇÃO CÍVEL``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal traz as 300 classes de mais documentos: a que está fora dela vai como veio, com aviso se a busca não trouxer nada.",
               "type": "text",
               "default": ""
             },
@@ -3126,7 +3166,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "ID do órgão julgador.",
+              "help": "Nome, como na coluna ``orgao_julgador`` (``1ª Turma Recursal - Gabinete 02``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), ou ID do órgão julgador, também conferido.",
               "type": "text",
               "default": ""
             },
@@ -3135,7 +3175,7 @@
               "label": "Orgao julgador colegiado",
               "required": false,
               "advanced": false,
-              "help": "ID do órgão colegiado.",
+              "help": "Nome, como na coluna ``orgao_julgador_colegiado`` (``1ª Câmara Cível``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), ou ID do órgão colegiado. O portal não publica a lista dos IDs: o que não existe devolve zero resultados, sem erro.",
               "type": "text",
               "default": ""
             },
@@ -3144,7 +3184,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome inteiro, como na coluna ``relator``, como ``ROBERTO GIL DE OLIVEIRA``; caixa não importa. O índice guarda os nomes medidos sem acento, como ``JOSE TORRES FERREIRA``.",
+              "help": "Nome inteiro, como na coluna ``relator`` (``ROBERTO GIL DE OLIVEIRA``), [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao).",
               "type": "text",
               "default": ""
             },
@@ -3171,7 +3211,7 @@
               "label": "Tipo",
               "required": true,
               "advanced": false,
-              "help": "Tipos de documento, em maiúsculas e com acento: ``EMENTA``, ``ACÓRDÃO``, ``DECISÃO``, ``SENTENÇA`` e ``VOTO``; sem valor, ``[\"EMENTA\", \"ACÓRDÃO\"]``. ``ACORDAO`` ou ``ementa`` devolvem zero resultados. Os tipos que não são ``EMENTA`` trazem o documento inteiro, na coluna ``inteiro_teor``; só as ementas, ``[\"EMENTA\"]``.",
+              "help": "Tipos de documento, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao): ``EMENTA``, ``ACÓRDÃO``, ``DECISÃO``, ``SENTENÇA`` e ``VOTO``; sem valor, ``[\"EMENTA\", \"ACÓRDÃO\"]``. Os tipos que não são ``EMENTA`` trazem o documento inteiro, na coluna ``inteiro_teor``; só as ementas, ``[\"EMENTA\"]``.",
               "type": "text",
               "default": ""
             },
@@ -3232,7 +3272,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Espécie de recurso como no formulário, como ``Apelação Cível``, que a coluna ``classe`` traz como ``AC - Apelação Cível``.",
+              "help": "Espécie de recurso, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como ``Apelação Cível``, que a coluna ``classe`` traz como ``AC - Apelação Cível``.",
               "type": "text",
               "default": ""
             },
@@ -3259,7 +3299,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Nome como no formulário (``\"Primeira Turma Cível\"``) ou código (``\"PRIMEIRA_TURMA_CIVEL\"``).",
+              "help": "Nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao) (``\"Primeira Turma Cível\"``), ou código (``\"PRIMEIRA_TURMA_CIVEL\"``).",
               "type": "text",
               "default": ""
             },
@@ -3268,7 +3308,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Nome regimental, como na coluna ``relator`` (``\"ALMIRO PADILHA\"``); vale para as listas de 2º grau, da Turma Recursal e dos aposentados e ex-convocados.",
+              "help": "Nome regimental, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), como na coluna ``relator`` (``\"ALMIRO PADILHA\"``); vale para as listas de 2º grau, da Turma Recursal e dos aposentados e ex-convocados.",
               "type": "text",
               "default": ""
             },
@@ -3349,7 +3389,7 @@
               "label": "Assunto (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Código do portal, como na coluna ``cod_assunto_cnj``.",
+              "help": "Código do portal, como na coluna ``cod_assunto_cnj``. Um nome levanta erro; com um código que não existe, a busca volta vazia.",
               "type": "text",
               "default": ""
             },
@@ -3371,7 +3411,7 @@
               "label": "Classe (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Código do portal, como na coluna ``cod_classe_cnj``; ``460`` é Recurso Inominado. Um nome levanta erro.",
+              "help": "Código do portal, como na coluna ``cod_classe_cnj``, ou nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal não traz todas as classes: ``Recurso Inominado``, por exemplo, só vai pelo código, ``460``. O nome que vale para mais de uma, como ``Apelação``, levanta erro com os códigos. O código não é conferido: com um que não existe, a busca volta vazia.",
               "type": "text",
               "default": ""
             },
@@ -3380,7 +3420,7 @@
               "label": "Orgao julgador (ID interno)",
               "required": false,
               "advanced": false,
-              "help": "Código do portal, como na coluna ``cod_org_julg``.",
+              "help": "Código do portal, como na coluna ``cod_org_julg``, ou nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). O código não é conferido: com um que não existe, a busca volta vazia.",
               "type": "text",
               "default": ""
             },
@@ -3389,7 +3429,7 @@
               "label": "Relator",
               "required": false,
               "advanced": false,
-              "help": "Código do portal, como na coluna ``cod_relator``; casa com o relator ou com o redator do acórdão.",
+              "help": "Código do portal, como na coluna ``cod_relator``, ou nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao); casa com o relator ou com o redator do acórdão. O código não é conferido: com um que não existe, a busca volta vazia.",
               "type": "text",
               "default": ""
             },
@@ -3420,7 +3460,7 @@
               "label": "Tipo processo",
               "required": false,
               "advanced": false,
-              "help": null,
+              "help": "Nome, como na coluna ``tipo_processo``, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). O que não está na lista do portal vai como veio, com aviso, porque ela não traz todos.",
               "type": "text",
               "default": ""
             },
@@ -3519,13 +3559,31 @@
               "default": ""
             },
             {
+              "name": "segundo_grau",
+              "label": "Segundo grau",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as decisões do tribunal. Com ``turmas_recursais=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
+            },
+            {
               "name": "tipo_documento",
               "label": "Tipo documento",
               "required": false,
               "advanced": false,
-              "help": "Tipos de documento, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao): Acórdãos do Tribunal de Justiça, Decisões Monocráticas do Tribunal de Justiça, Despachos/Decisões da Vice-Presidência, Acórdãos das Turmas Recursais, Decisões Monocráticas das Turmas Recursais, Acórdãos das Turmas de Uniformização, Decisões Monocráticas das Turmas de Uniformização, Acórdãos do Conselho da Magistratura, Sentenças, Despachos/Decisões do Primeiro Grau, Termos de Audiência do Primeiro Grau. Sem valor, todos. As monocráticas, os despachos e os documentos do primeiro grau quase nunca têm ementa, e só aparecem com ``buscar_em=\"inteiro_teor\"``.",
+              "help": "Tipos de documento, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao): Acórdãos do Tribunal de Justiça, Decisões Monocráticas do Tribunal de Justiça, Despachos/Decisões da Vice-Presidência, Acórdãos das Turmas Recursais, Decisões Monocráticas das Turmas Recursais, Acórdãos das Turmas de Uniformização, Decisões Monocráticas das Turmas de Uniformização, Acórdãos do Conselho da Magistratura, Sentenças, Despachos/Decisões do Primeiro Grau, Termos de Audiência do Primeiro Grau. Sem valor, todos os das instâncias pedidas; não combina com ``segundo_grau`` nem ``turmas_recursais``. As monocráticas, os despachos e os documentos do primeiro grau quase nunca têm ementa, e só aparecem com ``buscar_em=\"inteiro_teor\"``.",
               "type": "text",
               "default": ""
+            },
+            {
+              "name": "turmas_recursais",
+              "label": "Turmas recursais",
+              "required": false,
+              "advanced": false,
+              "help": "``False`` deixa de fora as turmas recursais dos juizados. Com ``segundo_grau=False``, levanta ``ValidationError``.",
+              "type": "checkbox",
+              "default": true
             },
             {
               "name": "data_julgamento_fim",
@@ -4125,520 +4183,5 @@
         "reason": ""
       }
     }
-  ],
-  "datajud": {
-    "fields": [
-      {
-        "name": "data_ajuizamento_inicio",
-        "label": "Ajuizamento: de",
-        "required": false,
-        "advanced": false,
-        "help": "Data de ajuizamento (distribuição) do processo.",
-        "type": "isodate",
-        "format": "AAAA-MM-DD",
-        "default": ""
-      },
-      {
-        "name": "data_ajuizamento_fim",
-        "label": "Ajuizamento: até",
-        "required": false,
-        "advanced": false,
-        "help": null,
-        "type": "isodate",
-        "format": "AAAA-MM-DD",
-        "default": ""
-      },
-      {
-        "name": "classe",
-        "label": "Classe processual (TPU/CNJ)",
-        "required": false,
-        "advanced": false,
-        "help": "Uma classe da Tabela Processual Unificada do CNJ. Ex.: Usucapião (49).",
-        "type": "tree",
-        "default": [],
-        "tree": {
-          "endpoint": "datajud",
-          "campo": "classe",
-          "multiple": false,
-          "file": "tpu.classes.json"
-        },
-        "help_url": "https://www.cnj.jus.br/sgt/consulta_publica_classes.php"
-      },
-      {
-        "name": "assunto",
-        "label": "Assuntos (TPU/CNJ)",
-        "required": false,
-        "advanced": false,
-        "help": "Traz processos com pelo menos um dos assuntos marcados. Marcar um assunto marca também os assuntos filhos.",
-        "type": "tree",
-        "default": [],
-        "tree": {
-          "endpoint": "datajud",
-          "campo": "assunto",
-          "multiple": true,
-          "file": "tpu.assuntos.json"
-        },
-        "help_url": "https://www.cnj.jus.br/sgt/consulta_publica_assuntos.php"
-      },
-      {
-        "name": "orgao_julgador",
-        "label": "Órgão julgador (nome)",
-        "required": false,
-        "advanced": false,
-        "help": "Busca pelo nome, como aparece no DataJud (ex.: 02 CUMULATIVA DE PERUIBE).",
-        "type": "text",
-        "default": ""
-      },
-      {
-        "name": "tipos_movimentacao",
-        "label": "Com movimentação do tipo (atalhos)",
-        "required": false,
-        "advanced": false,
-        "help": "Atalhos incompletos do juscraper: \"Sentença\" não inclui, por exemplo, 442/446 (segurança concedida/denegada), 463 (desistência), 454 (indeferimento da inicial) nem 196 (extinção da execução); \"Tutela\" não inclui 339/792 (liminar concedida/não concedida). Para um filtro preciso, use os códigos TPU no campo ao lado.",
-        "type": "multiselect",
-        "default": [],
-        "options": [
-          "decisao",
-          "julgamento",
-          "sentenca",
-          "transito_julgado",
-          "tutela"
-        ],
-        "option_labels": {
-          "decisao": "Decisão",
-          "julgamento": "Julgamento",
-          "sentenca": "Sentença",
-          "transito_julgado": "Trânsito em julgado",
-          "tutela": "Tutela provisória"
-        }
-      },
-      {
-        "name": "movimentos_codigo",
-        "label": "Com movimentação de código (TPU/CNJ)",
-        "required": false,
-        "advanced": false,
-        "help": "Traz processos com pelo menos uma movimentação desses códigos (preferível aos atalhos). Comuns: 219 procedência, 220 improcedência, 221 procedência em parte, 442/446 segurança concedida/denegada, 463 desistência, 454 indeferimento da inicial, 196 extinção da execução, 339/792 liminar concedida/não concedida, 848 trânsito em julgado.",
-        "type": "tree",
-        "default": [],
-        "tree": {
-          "endpoint": "datajud",
-          "campo": "movimentos_codigo",
-          "multiple": true,
-          "file": "tpu.movimentos.json"
-        },
-        "value_type": "int",
-        "help_url": "https://www.cnj.jus.br/sgt/consulta_publica_movimentos.php"
-      },
-      {
-        "name": "mostrar_movs",
-        "label": "Incluir movimentações (datas, códigos e nomes)",
-        "required": false,
-        "advanced": false,
-        "help": "Necessário para calcular durações (ex.: do ajuizamento até a sentença). Deixa o download mais lento.",
-        "type": "checkbox",
-        "default": false
-      },
-      {
-        "name": "ano_ajuizamento",
-        "label": "Ano de ajuizamento",
-        "required": false,
-        "advanced": true,
-        "help": "Atalho para o ano inteiro. Use o ano OU o intervalo de datas, não os dois.",
-        "type": "number",
-        "default": ""
-      },
-      {
-        "name": "numero_processo",
-        "label": "Números de processo (CNJ)",
-        "required": false,
-        "advanced": true,
-        "help": "Restringe a uma lista de processos (números CNJ separados por vírgula).",
-        "type": "list",
-        "default": []
-      },
-      {
-        "name": "retomada",
-        "label": "Retomada",
-        "required": false,
-        "advanced": false,
-        "help": "Pasta da coleta retomável: repetida com os mesmos parâmetros e a mesma pasta, a chamada baixa só o que falta.",
-        "type": "text",
-        "default": ""
-      }
-    ],
-    "tribunais": [
-      {
-        "sigla": "TJAC",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJAL",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJAM",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJAP",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJBA",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJCE",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJDFT",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJES",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJGO",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJMA",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJMG",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJMS",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJMT",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJPA",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJPB",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJPE",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJPI",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJPR",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJRJ",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJRN",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJRO",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJRR",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJRS",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJSC",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJSE",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJSP",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TJTO",
-        "grupo": "Justiça Estadual"
-      },
-      {
-        "sigla": "TRF1",
-        "grupo": "Justiça Federal"
-      },
-      {
-        "sigla": "TRF2",
-        "grupo": "Justiça Federal"
-      },
-      {
-        "sigla": "TRF3",
-        "grupo": "Justiça Federal"
-      },
-      {
-        "sigla": "TRF4",
-        "grupo": "Justiça Federal"
-      },
-      {
-        "sigla": "TRF5",
-        "grupo": "Justiça Federal"
-      },
-      {
-        "sigla": "TRF6",
-        "grupo": "Justiça Federal"
-      },
-      {
-        "sigla": "TRT1",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT2",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT3",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT4",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT5",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT6",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT7",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT8",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT9",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT10",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT11",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT12",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT13",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT14",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT15",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT16",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT17",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT18",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT19",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT20",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT21",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT22",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT23",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRT24",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TST",
-        "grupo": "Justiça do Trabalho"
-      },
-      {
-        "sigla": "TRE-AC",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-AL",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-AM",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-AP",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-BA",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-CE",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-DF",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-ES",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-GO",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-MA",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-MG",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-MS",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-MT",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-PA",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-PB",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-PE",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-PI",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-PR",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-RJ",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-RN",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-RO",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-RR",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-RS",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-SC",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-SE",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-SP",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TRE-TO",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "TSE",
-        "grupo": "Justiça Eleitoral"
-      },
-      {
-        "sigla": "STM",
-        "grupo": "Justiça Militar"
-      },
-      {
-        "sigla": "TJMMG",
-        "grupo": "Justiça Militar"
-      },
-      {
-        "sigla": "TJMRS",
-        "grupo": "Justiça Militar"
-      },
-      {
-        "sigla": "TJMSP",
-        "grupo": "Justiça Militar"
-      },
-      {
-        "sigla": "CNJ",
-        "grupo": "Tribunais superiores e CNJ"
-      },
-      {
-        "sigla": "STF",
-        "grupo": "Tribunais superiores e CNJ"
-      },
-      {
-        "sigla": "STJ",
-        "grupo": "Tribunais superiores e CNJ"
-      }
-    ]
-  }
+  ]
 }

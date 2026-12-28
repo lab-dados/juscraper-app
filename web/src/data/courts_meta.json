@@ -2421,7 +2421,7 @@
               "label": "Id orgao julgador",
               "required": false,
               "advanced": false,
-              "help": "Id interno do órgão julgador no PJe, o campo ``id_orgao_julgador_colegiado`` de https://pje-jurisprudencia.tjpb.jus.br/api/pje/orgaosJulgadores/list. O nome levanta erro, e o id fora da lista, aviso.",
+              "help": "Nome do órgão julgador, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), ou o id interno dele no PJe, o campo ``id_orgao_julgador_colegiado`` de https://pje-jurisprudencia.tjpb.jus.br/api/pje/orgaosJulgadores/list. A lista não traz todos os órgãos: os que faltam (em 26/12/2026, os de id ``3``, ``4``, ``11`` e ``12``) só vão pelo id. O nome fora dela levanta erro, e o id, aviso.",
               "type": "text",
               "default": ""
             },
@@ -2444,7 +2444,7 @@
               "label": "Id relator",
               "required": false,
               "advanced": false,
-              "help": "Id interno do relator no PJe, o campo ``id_relator`` de https://pje-jurisprudencia.tjpb.jus.br/api/pje/relatores/list. O nome levanta erro, e o id fora da lista, aviso.",
+              "help": "Nome do relator, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), ou o id interno dele no PJe, o campo ``id_relator`` de https://pje-jurisprudencia.tjpb.jus.br/api/pje/relatores/list. O nome vale com ou sem o gabinete e o título que a lista põe antes dele. O que tem mais de um id, como ``João Batista Barbosa``, levanta erro com eles. O nome fora da lista também levanta erro, e o id, aviso.",
               "type": "text",
               "default": ""
             },
@@ -2850,7 +2850,7 @@
               "label": "Magistrado codigo",
               "required": false,
               "advanced": false,
-              "help": "Códigos do magistrado, separados por ``;``: o ``value`` da opção no combo ``cmbMagistrado`` do [formulário](https://www3.tjrj.jus.br/ejuris/ConsultarJurisprudencia.aspx). O nome e a vírgula levantam ``ValidationError``; o código que não existe dá zero decisões, com aviso quando a busca inteira vem vazia.",
+              "help": "Nome do magistrado, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), com ou sem o título (``Des(a).``, ``Juiz(a)``, ``JDS. DES.``), ou o código dele: o ``value`` da opção no combo ``cmbMagistrado`` do [formulário](https://www3.tjrj.jus.br/ejuris/ConsultarJurisprudencia.aspx). Para mais de um, separe com ``;``; a vírgula levanta ``ValidationError``. O código que não existe dá zero decisões, com aviso quando a busca inteira vem vazia.",
               "type": "text",
               "default": ""
             },
@@ -2859,7 +2859,7 @@
               "label": "Orgao codigo",
               "required": false,
               "advanced": false,
-              "help": "Códigos do órgão julgador, separados por ``;``, como ``magistrado_codigo``: o ``value`` da opção no combo ``cmbOrgaoJulgador``, que muda com a origem e a competência escolhidas no formulário (as câmaras criminais só aparecem na criminal).",
+              "help": "Nome do órgão julgador, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao), ou o código, separados por ``;`` como em ``magistrado_codigo``: o ``value`` da opção no combo ``cmbOrgaoJulgador``. O nome é procurado nas competências e nas instâncias da busca. O das câmaras criminais e das turmas recursais criminais e fazendárias, que o formulário só mostra com a competência escolhida, custa de um a três pedidos a mais, uma vez por raspador; o código, nenhum.",
               "type": "text",
               "default": ""
             },

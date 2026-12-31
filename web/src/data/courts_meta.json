@@ -1634,6 +1634,15 @@
               "default": "todas"
             },
             {
+              "name": "numero_processo",
+              "label": "Numero processo",
+              "required": false,
+              "advanced": false,
+              "help": "Número CNJ, com ou sem a máscara: traz todos os acórdãos do processo. É outra pesquisa do portal, que não aceita termo nem outro filtro; passe ``pesquisa=\"\"``. ``tamanho_pagina`` e ``auto_chunk`` não têm efeito nela.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "order_by",
               "label": "Order by",
               "required": false,
@@ -2550,6 +2559,15 @@
               "default": "FISICO"
             },
             {
+              "name": "numero_processo",
+              "label": "Numero processo",
+              "required": false,
+              "advanced": false,
+              "help": "Número CNJ ou, nos processos físicos, o antigo, da coluna ``numero_antigo`` (``411707900``), com ou sem a máscara. Vale junto com os outros filtros; só por ele, passe ``pesquisa=\"\"``. As monocráticas do processo só vêm com ``tipo_decisao=\"todos\"``.",
+              "type": "text",
+              "default": ""
+            },
+            {
               "name": "relator",
               "label": "Relator",
               "required": false,
@@ -2758,6 +2776,15 @@
               "help": "Traz o texto inteiro de cada decisão na coluna ``inteiro_teor``, que vem no mesmo pedido das ementas completas.",
               "type": "checkbox",
               "default": false
+            },
+            {
+              "name": "numero_processo",
+              "label": "Numero processo",
+              "required": false,
+              "advanced": false,
+              "help": "Número CNJ, com ou sem a máscara, ou o antigo, como na coluna ``processo`` (``138114-2``). Vale junto com os outros filtros; só por ele, passe ``pesquisa=\"\"``.",
+              "type": "text",
+              "default": ""
             },
             {
               "name": "retomada",
@@ -3412,6 +3439,15 @@
               "required": false,
               "advanced": false,
               "help": "Código do portal, como na coluna ``cod_classe_cnj``, ou nome, [pelo nome da opção](api-conventions.md#filtros-pelo-nome-da-opcao). A lista do portal não traz todas as classes: ``Recurso Inominado``, por exemplo, só vai pelo código, ``460``. O nome que vale para mais de uma, como ``Apelação``, levanta erro com os códigos. O código não é conferido: com um que não existe, a busca volta vazia.",
+              "type": "text",
+              "default": ""
+            },
+            {
+              "name": "numero_processo",
+              "label": "Numero processo",
+              "required": false,
+              "advanced": false,
+              "help": "Número como o portal o guarda, com ou sem a máscara: o CNJ nas decisões do eproc e, nas do sistema anterior, o Themis, o antigo, da coluna ``numero_themis`` (``70068814219``). O CNJ de um processo do Themis dá zero decisões, com aviso. Vale junto com os outros filtros; só por ele, passe ``pesquisa=\"\"``.",
               "type": "text",
               "default": ""
             },
